@@ -25,26 +25,7 @@
       :root{ --fundo:#FFF0F5; --marinho:#081028; --vermelho:#E02028; --rosa:#FF5C8A; --texto:#1c2438; }
       *{ box-sizing:border-box; }
       body{ margin:0; font-family:Arial, Helvetica, sans-serif; background:var(--fundo); color:var(--texto); }
-      header.topo{ background:var(--marinho); color:#fff; padding:18px 16px 14px; }
-      .topo-linha{ max-width:1100px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:14px; justify-content:space-between; }
-      .marca h1{ margin:0; font-size:1.9rem; letter-spacing:.02em; }
-      .marca h1 span{ color:var(--rosa); }
-      .marca p{ margin:4px 0 0; font-size:.85rem; letter-spacing:.18em; text-transform:uppercase; color:#ffd9e4; }
-      .totalizador{ background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25); border-radius:12px; padding:8px 14px; text-align:center; min-width:150px; }
-      .totalizador .tot-lbl{ font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:#ffd9e4; margin:0 0 3px; }
-      .totalizador .tot-num{ font-size:1.6rem; font-weight:bold; margin:0; white-space:nowrap; }
-      .faixa-vermelha{ background:var(--vermelho); color:#fff; }
-      .faixa-vermelha .dentro{ max-width:1100px; margin:0 auto; display:flex; gap:12px; align-items:center; padding:8px 16px; }
-      .faixa-vermelha .rotulo{ font-weight:bold; letter-spacing:.08em; white-space:nowrap; }
-      .faixa-vermelha .texto{ font-size:.95rem; }
-      nav.menu{ background:#fff; border-bottom:3px solid var(--rosa); }
-      nav.menu ul{ max-width:1100px; margin:0 auto; padding:0 8px; list-style:none; display:flex; flex-wrap:wrap; }
-      nav.menu a{ display:block; padding:12px 14px; color:var(--marinho); text-decoration:none; font-weight:bold; font-size:.95rem; }
-      nav.menu a:hover{ color:var(--vermelho); }
-      .agora{ max-width:1100px; margin:14px auto 0; padding:0 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-      .agora .selo{ background:var(--marinho); color:#fff; font-weight:bold; letter-spacing:.12em; padding:5px 10px; border-radius:6px; }
-      .agora .quando{ font-size:.95rem; }
-      main{ max-width:1100px; margin:0 auto; padding:16px; display:grid; gap:16px; }
+                                                                                                                        main{ max-width:1100px; margin:0 auto; padding:16px; display:grid; gap:16px; }
       .cartao{ background:#fff; border-radius:14px; padding:18px; box-shadow:0 1px 4px rgba(8,16,40,.08); }
       .cartao h2{ margin:0 0 10px; color:var(--marinho); font-size:1.25rem; }
       .cartao p{ line-height:1.5; }
@@ -53,14 +34,7 @@
       .chips{ display:flex; flex-wrap:wrap; gap:8px; }
       .chip{ background:var(--fundo); border:1px solid var(--rosa); color:var(--marinho); border-radius:999px; padding:6px 12px; font-size:.9rem; }
       .chip.nucleo{ background:var(--marinho); color:#fff; border-color:var(--marinho); }
-      form.cep{ display:flex; gap:8px; flex-wrap:wrap; }
-      form.cep input{ flex:1 1 180px; padding:10px; font-size:1rem; border:1px solid #c9cede; border-radius:8px; }
-      form.cep button{ background:var(--vermelho); color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:bold; cursor:pointer; }
-      #cepResultado{ margin-top:10px; font-size:.95rem; }
-      .whats{ background:#25D366; color:#063; border-radius:14px; padding:16px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
-      .whats a{ background:#fff; color:#075E54; font-weight:bold; text-decoration:none; padding:10px 16px; border-radius:999px; }
-      .whats strong{ color:#04331f; font-size:1.05rem; }
-      .radio audio{ width:100%; }
+                                                .radio audio{ width:100%; }
 
       /* ---------- cards de noticias (ciclo de teste 1 — 30/12/2026) ---------- */
       .grade-noticias{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
@@ -215,49 +189,583 @@
       footer{ background:var(--marinho); color:#dbe4ff; padding:20px 16px 90px; margin-top:8px; }
       footer .dentro{ max-width:1100px; margin:0 auto; }
       footer a{ color:#ffd9e4; }
-      @media (max-width:560px){ .marca h1{ font-size:1.45rem; } .totalizador .tot-num{ font-size:1.25rem; } }
+          </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <style>
+/* ============================================================
+   CABEÇALHO PADRÃO DA CASA — transplantado da home principal do
+   Observatório Online (index.html da raiz, 30/12/2026) para o
+   braço RJ. Estrutura, blocos e comportamento idênticos aos da
+   casa; mudam só a COR (pele do braço: paleta da Laura, fundo
+   rosa-bebê #FFF0F5) e o CONTEÚDO (nicho dos Lagos).
+   Variáveis da casa com os valores da pele do braço:
+   ============================================================ */
+:root{
+  --navy:#081028;
+  --navy-2:#0d1838;
+  --red:#E02028;
+  --red-dark:#b81a21;
+  --red-grad:linear-gradient(180deg,#FF5C8A,#E02028);
+  --red-grad-hover:linear-gradient(180deg,#F72585,#b81a21);
+  --ink:#1c2438;
+  --muted:#5c6577;
+  --line:#ffd9e4;
+  --bg:#FFF0F5;
+  --surface:#ffffff;
+  --surface-2:#fff7fa;
+  --sec:#FFFFFF;
+  --chip-bg:#fff7fa;
+  --ad-bg:#fff7fa;
+  --shadow:0 1px 2px rgba(8,16,40,.06),0 8px 24px rgba(8,16,40,.07);
+}
+.masthead,.nav,.ticker,.dia,.busca-res{font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 24px}}
+.masthead{background:var(--navy);color:#fff}
+.masthead-in{padding-top:2px;padding-bottom:2px}
+.masthead-in{display:flex;align-items:center;gap:14px;padding:16px 0 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0;flex:1 1 auto}
+.brand>span{min-width:0}
+.brand img{width:46px;height:46px;object-fit:contain;border-radius:14px;flex:none}
+@media(min-width:768px){.brand img{width:56px;height:56px}}
+.brand-name{display:block;font-weight:900;font-size:1.14rem;line-height:1.05;letter-spacing:-.015em;text-transform:uppercase;white-space:nowrap}
+.brand-name span{color:#ff4d55}
+@media(min-width:380px){.brand-name{font-size:1.24rem}}
+@media(min-width:768px){.brand-name{font-size:1.78rem;white-space:normal}}
+.brand-sub{margin-top:5px;font-family:inherit;font-style:normal;font-size:.78rem;color:var(--sec);line-height:1.4;max-width:none}
+@media(min-width:768px){.brand-sub{font-size:.8rem}}
+@media(min-width:1024px){.brand-sub{white-space:nowrap;font-size:.76rem}}
+@media(min-width:1280px){.brand-sub{font-size:.72rem}}
+.mast-side{margin-left:auto;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.mast-cta{display:none;background:var(--red-grad);color:#fff;text-decoration:none;font-weight:800;font-size:.8rem;padding:10px 16px;border-radius:6px;letter-spacing:.02em}
+@media(min-width:900px){.mast-cta{display:inline-block}}
+.nav{background:var(--navy-2);position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(8,16,40,.25)}
+.nav-in{display:flex;align-items:center;gap:2px;flex-wrap:wrap;padding:3px 0}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:.72rem;padding:9px 14px;border-radius:6px;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.12)}
+.nav a.on{background:var(--red-grad)}
+.nav a.nav-tempo{background:var(--red-grad);font-weight:900;text-transform:uppercase;letter-spacing:.06em;display:inline-flex;align-items:center;border-radius:8px}
+.nav a.nav-tempo:hover{background:var(--red-grad-hover)}
+.nav form{margin-left:auto;display:flex;gap:0;padding:4px 0}
+.nav input{border:0;border-radius:6px 0 0 6px;padding:8px 12px;font:inherit;font-size:.85rem;width:150px;background:#fff;color:#000000}
+.nav button{border:0;background:var(--red-grad);color:#fff;font-weight:800;font-size:.85rem;padding:8px 14px;border-radius:0 6px 6px 0;cursor:pointer}
+@media(max-width:640px){.nav form{flex:1 1 100%;margin-left:0}.nav input{flex:1;width:auto;min-width:0}}
+.ticker{background:var(--surface);border-bottom:1px solid var(--line);overflow:hidden}
+.ticker-in{display:flex;align-items:stretch;gap:0}
+.ticker-tag{background:var(--red-grad);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:.12em;display:flex;align-items:center;padding:9px 14px;flex:none;text-transform:uppercase}
+a.ticker-tag{text-decoration:none;cursor:pointer}
+.ticker-view{overflow:hidden;flex:1;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.ticker-track{display:flex;gap:48px;white-space:nowrap;padding-left:16px;font-size:.85rem;font-weight:600;animation:tick 42s linear infinite}
+.ticker-track span{text-decoration:none}
+.ticker-track i{color:var(--red);font-style:normal;font-weight:900}
+.ticker-track a{color:inherit;text-decoration:none;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.ticker-track{animation:none;white-space:normal;flex-wrap:wrap;gap:8px 24px;padding:8px 16px}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes n247pisca{0%,55%{opacity:1}56%,100%{opacity:.25}}
+@keyframes n247cor{0%,49%{color:#E02028}50%,100%{color:#1db954}}
+/* ---- NOTÍCIAS DO DIA (seção .dia, como na casa) ---- */
+.dia{background:var(--navy);border-radius:14px;padding:14px 18px;color:#fff;box-shadow:var(--shadow);border-top:5px solid var(--red);margin-bottom:22px}
+@media(min-width:768px){.dia{padding:28px}}
+.dia h2{margin:0;font-size:1.35rem;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.dia h2 em{font-style:normal;color:#ff4d55}
+.dia-topo{display:flex;gap:10px;flex-wrap:nowrap;align-items:stretch;margin-top:10px}
+.dia-dias{display:flex;gap:8px;flex-wrap:nowrap;flex:none}
+.dia-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:66px;min-height:62px;padding:8px 11px;border-radius:12px;cursor:pointer;font:inherit;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);color:#fff}
+.dia-btn .dw{font-size:.68rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;line-height:1}
+.dia-btn .dn{font-size:1.5rem;font-weight:900;line-height:1}
+.dia-btn:hover{border-color:#ff4d55}
+.dia-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dia-btn[aria-pressed="true"]{background:var(--red-grad);border-color:var(--red)}
+@media(max-width:480px){.dia-btn{min-width:58px;padding:8px 7px}.dia-btn .dn{font-size:1.3rem}}
+.dia-tempo{flex:1 1 auto;max-width:none;margin-left:0;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font:inherit;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);color:#fff;border-radius:12px;padding:9px 14px;min-height:62px}
+.dia-tempo:hover{border-color:#ff4d55;background:rgba(255,255,255,.12)}
+.dia-tempo:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dia-tempo-icon{flex:none;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
+.dia-tempo-icon svg{width:28px;height:28px;stroke:#ffd34d;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dia-tempo-icon svg .fillp{fill:#ffd34d;stroke:none}
+.dia-tempo-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.dia-tempo-local{font-size:.66rem;font-weight:900;letter-spacing:.11em;text-transform:uppercase;line-height:1.2;color:#fff}
+.dia-tempo-main{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;line-height:1.15}
+.dia-tempo-main strong{font-size:1.55rem;font-weight:900;line-height:1;letter-spacing:-.01em}
+.dia-tempo-main span{font-size:.84rem;font-weight:700;line-height:1.25}
+.dia-tempo-mm{font-size:.78rem;font-weight:700;line-height:1.3;color:#fff}
+.dia-tempo-mm .mn{color:#9ec5ff}
+.dia-tempo-mm .mx{color:#ff8a8f}
+.dia-tempo-fonte{white-space:nowrap}
+.dia-tempo-fonte b{color:#ff8a8f}
+.dia-tempo-seta{flex:none;font-size:1.35rem;font-weight:900;line-height:1;color:#ff4d55}
+.totalizador{background:var(--navy);color:#fff;border-radius:12px;border-top:5px solid var(--red);padding:20px 18px;margin-bottom:20px;box-shadow:var(--shadow);text-align:center}
+.totalizador .tot-lbl{font-size:.72rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--sec)}
+.totalizador .tot-num{margin:8px 0 2px;font-size:2.6rem;font-weight:900;letter-spacing:-.02em;line-height:1;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.totalizador .tot-unit{font-weight:800;font-size:1rem;text-transform:uppercase;letter-spacing:.08em}
+.totalizador .tot-sub{margin:10px 0 0;font-family:"Source Serif 4",serif;font-size:.88rem;line-height:1.5;color:var(--sec)}
+@media(min-width:1600px){.totalizador .tot-num{font-size:3rem}}
+.dia-topo .totalizador{flex:0 1 178px;max-width:190px;min-width:148px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;text-align:center;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);border-top:5px solid var(--red);border-radius:12px;box-shadow:none}
+.dia-topo .totalizador .tot-lbl{font-size:.68rem;letter-spacing:.14em;line-height:1.1;margin:0 0 3px}
+.dia-topo .totalizador .tot-num{font-size:1.6rem;margin:0;white-space:nowrap}
+.pub-hoje{flex:0 1 138px;max-width:158px;min-width:106px}
+.pub-hoje{cursor:pointer}
+.dia-topo .pub-hoje{flex:0 1 138px;max-width:158px;min-width:106px}
+.dia-topo .pub-hoje{cursor:pointer}
+.dia-topo .pub-hoje:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dia-topo .pub-ritmo{font-size:.62rem;font-weight:800;letter-spacing:.05em;color:var(--sec);line-height:1.15;margin-top:2px;white-space:nowrap}
+@media(max-width:899px){.dia-topo .pub-hoje{flex:0 1 108px;min-width:0;max-width:none}}
+@media(max-width:640px){.dia-topo .pub-hoje{flex:0 0 auto}.dia-topo .pub-ritmo{font-size:.52rem}}
+@media(max-width:400px){.dia-topo .pub-ritmo{font-size:.48rem}}
+.n247{flex:1 1 auto;min-width:0;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);border-top:5px solid #E02028;border-radius:12px;white-space:nowrap}
+.dia-topo .n247-live{flex:none;background:#E02028;color:#fff;font-weight:900;font-size:.68rem;letter-spacing:.12em;line-height:1;padding:5px 9px;border-radius:5px;animation:n247pisca 1.1s infinite}
+.dia-topo .n247-txt{font-weight:900;color:#fff;font-size:1.6rem;line-height:1.1;white-space:nowrap}
+.dia-topo .n247-num{animation:n247cor 1.1s infinite}
+.dia-topo .n247-cad{font-size:.62rem;font-weight:800;letter-spacing:.05em;color:var(--sec);line-height:1.15;white-space:nowrap}
+@media(max-width:899px){.dia-topo .n247{gap:6px;padding:6px 8px}.dia-topo .n247-txt{font-size:1.2rem}.dia-topo .n247-cad{font-size:.62rem}.dia-topo .n247-live{font-size:.62rem;padding:4px 8px}}
+@media(max-width:640px){.dia-topo{flex-wrap:wrap}.dia-topo .n247{flex:1 1 100%;gap:6px;padding:6px 8px;border-radius:10px}.dia-topo .n247-txt{font-size:1rem}.dia-topo .n247-cad{font-size:.52rem}.dia-topo .n247-live{font-size:.56rem;padding:3px 6px}}
+@media(max-width:400px){.dia-topo .n247{gap:5px;padding:5px 6px}.dia-topo .n247-txt{font-size:.88rem}.dia-topo .n247-cad{font-size:.48rem}.dia-topo .n247-live{font-size:.5rem;padding:3px 5px}}
+.grupo-zap{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;padding:12px 16px;background:#081028;border:2px solid #E02028;border-radius:12px;color:#fff;text-decoration:none;font-weight:900;font-size:1.05rem;letter-spacing:.02em;text-align:center}
+.grupo-zap:hover{background:#E02028}
+.grupo-zap .gz-badge{flex:none;background:#E02028;color:#fff;font-weight:900;font-size:.68rem;letter-spacing:.12em;line-height:1;padding:5px 9px;border-radius:5px}
+.grupo-zap:hover .gz-badge{background:#081028}
+@media(max-width:640px){.grupo-zap{font-size:.95rem;padding:11px 12px;gap:8px}.grupo-zap .gz-badge{font-size:.6rem;padding:4px 8px}}
+@media(max-width:899px){.dia-topo{gap:8px}.dia-dias{gap:6px}.dia-btn{min-width:56px;padding:8px 8px}.dia-btn .dn{font-size:1.25rem}.dia-topo .totalizador{flex:0 1 138px;min-width:0;max-width:none;padding:6px 8px}.dia-topo .totalizador .tot-lbl{font-size:.68rem}.dia-topo .totalizador .tot-num{font-size:1.3rem}.dia-tempo{flex:1 1 auto;min-width:0;gap:10px;padding:8px 12px}.dia-tempo-icon{width:38px;height:38px}.dia-tempo-icon svg{width:24px;height:24px}.dia-tempo-main{flex-wrap:nowrap}.dia-tempo-main strong{font-size:1.3rem}.dia-tempo-local{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dia-tempo-main span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:640px){.dia-topo{gap:6px}.dia-dias{flex:1 1 auto;min-width:0;gap:4px}.dia-btn{flex:1 1 0;min-width:0;min-height:52px;padding:6px 2px;border-radius:10px}.dia-btn .dw{font-size:.56rem;letter-spacing:.05em}.dia-btn .dn{font-size:1.08rem}.dia-topo .totalizador{flex:0 0 auto;padding:4px 8px;border-radius:10px}.dia-topo .totalizador .tot-lbl{font-size:.56rem;letter-spacing:.1em;margin-bottom:2px}.dia-topo .totalizador .tot-num{font-size:1rem}.dia-tempo{flex:0 1 auto;gap:6px;padding:6px 8px;min-height:52px;border-radius:10px}.dia-tempo-icon{width:30px;height:30px}.dia-tempo-icon svg{width:19px;height:19px}.dia-tempo-local{display:none}.dia-tempo-main span{display:none}.dia-tempo-main strong{font-size:1.08rem}.dia-tempo-mm{display:none}.dia-tempo-seta{display:none}}
+@media(max-width:400px){.dia-topo{gap:5px}.dia-dias{gap:3px}.dia-btn{min-height:48px;padding:5px 1px}.dia-btn .dw{font-size:.5rem;letter-spacing:.03em}.dia-btn .dn{font-size:.98rem}.dia-topo .totalizador{padding:4px 6px}.dia-topo .totalizador .tot-lbl{font-size:.5rem;letter-spacing:.08em}.dia-topo .totalizador .tot-num{font-size:.88rem}.dia-tempo{gap:5px;padding:5px 7px;min-height:48px}.dia-tempo-icon{width:24px;height:24px}.dia-tempo-icon svg{width:16px;height:16px}.dia-tempo-main strong{font-size:.95rem}}
+.dia-grid{display:grid;gap:18px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:640px){.dia-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.dia-grid{grid-template-columns:repeat(3,1fr)}}
+.dia-off{display:none !important}
+.dia-selo{position:absolute;top:10px;left:10px;z-index:3;pointer-events:none;background:var(--red-grad);color:#fff;font-weight:900;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.dia-selo.dest{left:auto;right:10px;background:var(--navy)}
+.dia-grid .card.destaque{border:2px solid var(--red)}
+@media(min-width:1100px){.dia-grid .card.destaque{grid-column:span 2}}
+.dia-sep{grid-column:1 / -1;display:flex;align-items:center;gap:10px;margin-top:8px;font-size:.8rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#fff}
+.dia-sep:first-child{margin-top:0}
+.dia-sep::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.28)}
+.dia-sep .hora-selo{background:var(--red-grad);border-radius:999px;padding:5px 12px;letter-spacing:.08em;flex:none}
+.dia-vazio{margin:10px 0 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 14px;font-family:"Source Serif 4",serif;font-size:1rem;line-height:1.55;color:#fff}
+.dia-vazio[hidden]{display:none}
+/* ---- cartões da grade (esqueleto da casa) ---- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.card .ph{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:1.06rem;line-height:1.28;font-weight:800}
+.card:hover h3{color:var(--red)}
+.card p{margin:0;font-family:"Source Serif 4",serif;font-size:.93rem;line-height:1.5;color:var(--muted)}
+.tag{display:inline-block;background:var(--red-grad);color:#fff;font-weight:800;font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;padding:4px 8px;border-radius:4px}
+.tag.navy{background:var(--navy)}
+.meta{margin-top:auto;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* ---- resultados da busca (seção .busca-res, como na casa) ---- */
+.busca-res{margin:24px 0 4px;scroll-margin-top:84px}
+.busca-res-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--red);padding-bottom:10px}
+.busca-res-msg{font-weight:800;font-size:1.08rem;margin:0;color:#fff}
+.busca-res-limpar{background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:800;font-size:.95rem;cursor:pointer}
+.busca-res-limpar:hover{filter:brightness(1.15)}
+@media(min-width:1600px){.wrap{max-width:1600px;padding:0 40px}.brand img{width:48px;height:48px}.brand-name{font-size:1.55rem}.mast-cta{padding:8px 14px}}
+@media(min-width:2200px){.wrap{max-width:1840px}}
+
     </style>
   </head>
-  <body>
-    <header class="topo">
-      <div class="topo-linha">
-        <div class="marca">
-          <h1>A GAZETA <span>DIÁRIA</span> RJ</h1>
-          <p>Região dos Lagos · Rio de Janeiro</p>
-        </div>
-        <div class="totalizador" id="totalizador" aria-label="Audiência acumulada dos veículos de Giovani: 972.779 visualizações — Notícias Maracás + Observatório Online">
-          <div class="tot-lbl">Visitantes</div>
-          <div class="tot-num" id="totNum" data-count-start="0" data-count-to="972779">972.779</div>
+<body>
+    <header class="masthead">
+      <div class="wrap masthead-in">
+        <a class="brand" id="brandHome" href="#" aria-label="Observatório Online — página inicial">
+          <img src="assets/logo.png?v=20261223" alt="Logo oficial do Observatório Online" />
+          <span>
+            <span class="brand-name">Observatório <span>Online</span></span> <span class="brand-sub" style="display:block">“Primeiro a verdade, e a clareza. A elegância é consequência.”</span>
+            
+          </span>
+        </a>
+        <div class="mast-side">
+          
+          <a class="mast-cta" href="https://www.youtube.com/@observatorioonlineoficial">Assista no YouTube</a>
         </div>
       </div>
     </header>
 
-    <div class="faixa-vermelha" role="region" aria-label="Últimas notícias">
-      <div class="dentro">
-        <span class="rotulo">ÚLTIMAS NOTÍCIAS</span>
-        <span class="texto">Réveillon na Região dos Lagos: lancha tomba em Búzios com quatro mortos; Cabo Frio fecha a orla e larga a Corrida da Virada às 6h de quinta (31).</span>
-      </div>
-    </div>
+    
 
-    <nav class="menu" aria-label="Editorias">
-      <ul>
-        <li><a href="#inicio">Início</a></li>
-        <li><a href="#noticias">Rio</a></li>
-        <li><a href="#territorio">Bairros</a></li>
-        <li><a href="#noticias">Política</a></li>
-        <li><a href="#noticias">Segurança</a></li>
-        <li><a href="#noticias">Esportes</a></li>
-        <li><a href="#noticias">Cultura</a></li>
-      </ul>
+    <nav class="nav" aria-label="Editorias">
+      <div class="wrap nav-in">
+        <a href="#" class="on">Início</a>
+        <a href="https://www.youtube.com/@observatorioonlineoficial">YouTube</a>
+        <a href="tv.html">TV ao vivo</a>
+        <a href="#noticias">Búzios</a>
+        <a href="#noticias">Política</a>
+        <a href="#noticias">Emprego</a>
+        <a href="#noticias">Serviços Públicos</a>
+        <a href="#noticias">Documentos</a>
+        <a href="#noticias">Utilidade</a>
+        <a href="#noticias">Segurança</a>
+        <a href="#noticias">Turismo</a>
+        <a href="#tempo" data-open-tempo class="nav-tempo" data-track="tempo-abrir-painel">Tempo</a>
+        <a href="#territorio">Região dos Lagos</a>
+        <a href="agencia.html">Agência</a>
+        <a href="imoveis.html">Imóveis</a>
+        <form id="busca" role="search">
+          <input type="search" id="buscaTxt" placeholder="Buscar notícia" aria-label="Buscar notícia nesta página" />
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
     </nav>
 
-    <div class="agora" id="inicio">
-      <span class="selo">AGORA</span>
-      <span class="quando" id="agoraTexto">Carregando data e hora…</span>
+    <div class="ticker" aria-label="Manchetes em destaque">
+      <div class="wrap ticker-in" style="padding-left:0;padding-right:0">
+        <a class="ticker-tag" href="#noticias-do-dia" data-track="ticker-agora" aria-label="Agora: ir para as notícias de hoje">Agora</a>
+        <div class="ticker-view">
+          <div class="ticker-track" id="tickerTrack">
+            <!-- O letreiro é montado pelo script do fim da página a
+                 partir dos cartões da grade: as 10 últimas notícias
+                 publicadas, cada uma clicável para a matéria, com o
+                 item AO VIVO na frente. Sem manchete fixa no código. -->
+          </div>
+        </div>
+      </div>
     </div>
-
     <main>
-      <section class="cartao" id="noticias">
+
+      <!-- NOTÍCIAS DO DIA — PRÉVIA aprovada pelo dono em 23/12/2026.
+           Seção dinâmica por data no TOPO da página inicial, logo
+           abaixo do cabeçalho e antes das editorias: seletor de dias
+           em botões grandes (a linha de data por extenso foi removida
+           pelo dono em 23/12/2026 — os botões já dizem o dia) e
+           grade SÓ com as notícias do dia escolhido, em fluxo
+           contínuo, da notícia mais recente para a mais antiga, e
+           cada cartão com o selo do horário da edição. AS FAIXAS
+           DIVISORAS DE EDIÇÃO E O CABEÇALHO-CONTADOR DO BLOCO
+           FORAM REMOVIDOS por ordem do dono (ordem original de
+           24/12/2026, reafirmada em 25/12/2026 — elemento na LISTA
+           DE BLOQUEIO, não recriar): restam apenas marcadores
+           invisíveis .dia-sep (display:none, sem texto), lidos pelo
+           filtro de dia e pelo algoritmo de leitura. A home ABRE na
+           vista de hoje — a antiga grade mista de "Últimas notícias"
+           foi removida neste refino; abaixo da vista do dia vêm
+           direto as editorias. Os cartões carregam data-dia (ISO) e
+           data-edicao — é por esses dados que a rotina alimenta a
+           seção a cada edição e que, à meia-noite, o dia novo vira
+           "Hoje" e o anterior desce para o seletor (script logo após
+           a seção). O clique abre a matéria no painel de leitura do
+           portal (retenção: nada sai do portal), igual às demais
+           grades. Conteúdo da prévia: edições reais de 23/12 (7h,
+           10h e 13h) e de 22/12 (7h, 10h, 13h e 19h). -->
+      <!-- RESULTADOS DA BUSCA — correção pedida pelo dono em
+           25/12/2026 (ele buscou "josemira" e a página o jogou na
+           visão do dia, sem mostrar a matéria): buscou um termo, os
+           cartões que casam com o termo aparecem AQUI, no topo do
+           fluxo, no "pezinho" da busca, de TODOS os dias — sem
+           depender do dia selecionado e sem rolar o portal inteiro.
+           A seção é montada pelo script da busca com clones dos
+           cartões; o clique no clone dispara o clique do cartão
+           original (abre o leitor dentro do portal e conta a
+           abertura no algoritmo de leitura). -->
+      <!-- BUSCADOR DE CEP — utilidade pública pedida pelo dono em
+           28/12/2026 ("na cara do portal", "na porta do portal"):
+           o visitante digita o CEP e recebe o endereço SEM SAIR
+           DO PORTAL (regra soberana de retenção — nada de link
+           para os Correios; o embed oficial foi descartado porque
+           o site dos Correios responde X-Frame-Options: SAMEORIGIN
+           e a página do buscador é a página inteira deles, com a
+           identidade deles). Consulta pela API pública gratuita
+           ViaCEP (viacep.com.br), que devolve os dados postais
+           em JSON. Razão estratégica do dono: utilidade prende o
+           leitor — o portal vira referência. Medição: data-track
+           próprio + evento GA4 obs_cep_consulta. -->
+      <style>
+        .cep-busca{background:#081028;color:#fff;border-radius:14px;padding:16px 18px;margin:14px 0 6px;border:1px solid #081028}
+        .cep-busca h2{margin:0 0 2px;font-size:1.25rem;line-height:1.2;color:#fff}
+        .cep-busca h2 em{color:#ff5a5a;font-style:normal}
+        .cep-busca .cep-sub{margin:0 0 12px;font-size:.92rem;opacity:.88}
+        .cep-form{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;max-width:560px}
+        .cep-form input{flex:1 1 200px;min-width:0;padding:9px 12px;font-size:1rem;border-radius:10px 0 0 10px;border:2px solid #fff;background:#fff;color:#081028}
+        .cep-form button{flex:0 0 auto;padding:9px 18px;font-size:1rem;font-weight:700;border-radius:0 10px 10px 0;border:2px solid #E02028;background:#E02028;color:#fff;cursor:pointer}
+        .cep-form button:active{transform:translateY(1px)}
+        .cep-res{margin-top:12px;font-size:1rem;line-height:1.45;background:rgba(255,255,255,.08);border-left:4px solid #E02028;border-radius:8px;padding:10px 14px}
+        .cep-res:empty{display:none}
+        .cep-res .cep-end{font-weight:700}
+        .cep-fonte{margin:10px 0 0;font-size:.8rem;opacity:.7} #busca input{flex:1;min-width:0;padding:9px 12px;font-size:1rem;border-radius:10px 0 0 10px;border:2px solid #fff;background:#fff;color:#081028} #busca button{flex:0 0 auto;padding:9px 18px;font-size:1rem;font-weight:700;border-radius:0 10px 10px 0;border:2px solid #E02028;background:#E02028;color:#fff;cursor:pointer}
+      </style>
+      <section class="cep-busca" id="buscador-cep" aria-label="Buscador de CEP — utilidade pública" data-track="utilidade-buscador-cep">
+        
+        <p class="cep-sub">Digite o CEP e veja o endereço na hora — sem sair da Gazeta.</p>
+        <form class="cep-form" id="cepForm">
+          <input type="text" id="cepInput" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Ex.: 68356-491" aria-label="Digite o CEP" />
+          <button type="submit" id="cepBtn" data-track="utilidade-buscador-cep-buscar">Buscar</button>
+        </form>
+        <div class="cep-res" id="cepResultado" role="status" aria-live="polite"></div>
+        <p class="cep-fonte">Base postal pública (ViaCEP/Correios). Achou um erro? Confira o CEP e tente de novo.</p>
+      </section>
+      <script>
+      (function(){
+        var form = document.getElementById('cepForm');
+        if (!form) return;
+        var input = document.getElementById('cepInput');
+        var btn = document.getElementById('cepBtn');
+        var res = document.getElementById('cepResultado');
+        function mede(resultado){
+          try{
+            if (typeof window.gtag === 'function'){
+              window.gtag('event', 'obs_cep_consulta', { track: 'utilidade-buscador-cep', resultado: resultado });
+            }
+          }catch(e){}
+        }
+        function mostra(html){ res.innerHTML = html; }
+        form.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          var cep = (input.value || '').replace(/\D/g, '');
+          if (cep.length !== 8){
+            mostra('Digite um CEP válido, com 8 números — por exemplo, 68356-491.');
+            mede('invalido');
+            input.focus();
+            return;
+          }
+          btn.disabled = true;
+          mostra('Buscando o endereço do CEP ' + cep.replace(/^(\d{5})(\d{3})$/, '$1-$2') + '…');
+          fetch('https://viacep.com.br/ws/' + cep + '/json/', { headers: { 'Accept': 'application/json' } })
+            .then(function(r){ return r.json(); })
+            .then(function(d){
+              btn.disabled = false;
+              if (!d || d.erro){
+                mostra('CEP <span class="cep-end">' + cep.replace(/^(\d{5})(\d{3})$/, '$1-$2') + '</span> não encontrado. Confira os números e tente de novo.');
+                mede('nao_encontrado');
+                return;
+              }
+              var partes = [];
+              if (d.logradouro) partes.push(d.logradouro);
+              if (d.bairro) partes.push(d.bairro);
+              var cidade = (d.localidade || '') + (d.uf ? '/' + d.uf : '');
+              if (cidade) partes.push(cidade);
+              var linha = partes.length ? partes.join(' — ') : ('CEP geral de ' + cidade);
+              mostra('<span class="cep-end">' + (d.cep || cep) + '</span><br />' + linha + (d.complemento ? '<br />Complemento: ' + d.complemento : ''));
+              mede('ok');
+            })
+            .catch(function(){
+              btn.disabled = false;
+              mostra('Não consegui consultar agora. Confira sua conexão e tente de novo em instantes.');
+              mede('falha_rede');
+            });
+        });
+      })();
+      </script>
+
+      <section class="busca-res" id="buscaResultados" aria-label="Resultados da busca" hidden>
+        <div class="busca-res-topo">
+          <p class="busca-res-msg" id="buscaResMsg" role="status"></p>
+          <button type="button" class="busca-res-limpar" id="buscaLimpar">Limpar busca</button>
+        </div>
+        <div class="dia-grid" id="buscaResGrid"></div>
+      </section>
+
+      <section class="dia" id="noticias-do-dia" aria-label="Notícias do dia — escolha o dia e veja as notícias de cada edição">
+        <h2>Notícias <em>do dia</em></h2>
+        <div class="dia-topo">
+        <div class="dia-dias" id="diaDias" role="group" aria-label="Escolha o dia das notícias">
+          <button type="button" class="dia-btn" data-dia="2026-12-24" aria-pressed="true"><span class="dw">Hoje</span><span class="dn">24</span></button>
+          <button type="button" class="dia-btn" data-dia="2026-12-23" aria-pressed="false"><span class="dw">Qua</span><span class="dn">23</span></button>
+          <button type="button" class="dia-btn" data-dia="2026-12-22" aria-pressed="false"><span class="dw">Ter</span><span class="dn">22</span></button>
+          <button type="button" class="dia-btn" data-dia="2026-12-21" aria-pressed="false"><span class="dw">Seg</span><span class="dn">21</span></button>
+        </div>
+        <!-- TOTALIZADOR DE AUDIÊNCIA — trajetória acumulada dos veículos
+             de Giovani (número histórico do contador do Notícias Maracás,
+             somado ao Observatório Online). Na faixa dos dias, entre os
+             botões dos dias e o bloco da Climatempo, na mesma linha:
+             bloco compacto, com o rótulo VISITANTES acima do número
+             (acréscimo autorizado pelo dono em 23/12/2026). Número,
+             animação e contagem intactos
+             (base 972.779 + CounterAPI — ver o script do contador). -->
+        <div class="totalizador" id="totalizador" aria-label="Audiência acumulada dos veículos de Giovani: 972.779 visualizações — Notícias Maracás + Observatório Online">
+          <div class="tot-lbl">Visitantes</div>
+          <div class="tot-num" id="totNum" data-count-start="0" data-count-to="972779">972.779</div>
+        </div>
+        <!-- CONTADOR DE PUBLICAÇÕES DO DIA — ao lado do contador de
+             Visitantes (ordem de Giovani em 25/12/2026, com emenda do
+             mesmo dia para mostrar também o RITMO): VOLUME = cards do
+             dia corrente (America/Belem) dentro de #diaGrid, a mesma
+             grade que alimenta o Feed Agora — matérias realmente no
+             ar hoje (edições + extras/furos), sem base inventada.
+             RITMO = média real do dia até o momento (volume ÷ horas
+             decorridas desde a meia-noite em Belém). Ao virar o dia,
+             zera sozinho. Preenchido pelo script no fim da página. -->
+        <div class="totalizador pub-hoje" id="pubHoje" role="link" tabindex="0" data-track="publicacoes-hoje-ver-noticias" aria-label="Publicações de hoje no portal — ver as notícias de hoje">
+          <div class="tot-lbl">Publicações hoje</div>
+          <div class="tot-num" id="pubHojeNum">0</div>
+          <div class="pub-ritmo" id="pubRitmo">—/hora hoje</div>
+        </div>
+        <!-- BOTÃO NOTÍCIAS 24/7 — terceiro bloco da fileira dos
+             contadores, ao lado de Visitantes e Publicações hoje
+             (ordem de Giovani em 25/12/2026, chamada de voz
+             ~13:12–13:14): AO VIVO piscando + Notícias 24/7 (só o
+             24/7 alterna vermelho/verde) + a cada 5 minutos, TUDO EM
+             UMA LINHA SÓ; a fileira estica até a lateral e no celular
+             se adapta sem estourar a tela (CSS .n247). -->
+        <div class="n247" role="note" aria-label="Notícias 24 por 7: notícia nova a cada 5 minutos">
+          <span class="n247-live">AO VIVO</span>
+          <span class="n247-txt">Notícias <span class="n247-num">24/7</span></span>
+          <span class="n247-cad">a cada 5 minutos</span>
+        </div>
+        <!-- Bloco compacto da Climatempo AO LADO dos botões dos dias
+             (espaço apontado e aprovado pelo dono em 23/12/2026):
+             dados reais já conferidos — 28°C agora, mín 23° / máx 33°
+             hoje, mesma fonte do bloco da lateral e do painel. O
+             clique abre o painel interno com a previsão completa. -->
+        </div>
+        <!-- BOTÃO ENTRAR NO GRUPO — WhatsApp (ordem de Giovani em
+             25/12/2026): link de convite do grupo "Gazeta Diária",
+             criado e enviado por ele. Só o GRUPO: o canal ainda não
+             foi criado, então nenhum botão de canal entra agora. -->
+        <a class="grupo-zap" href="https://chat.whatsapp.com/DU2ZaheSInK5gMTBQJBaWK" target="_blank" rel="noopener" data-track="grupo-whatsapp-entrar" aria-label="Entrar no grupo Gazeta Diária no WhatsApp"><span class="gz-badge">WHATSAPP</span><span>Entrar no grupo</span></a>
+        <div class="dia-grid" id="diaGrid">
+        </div>
+      </section>
+      <script>
+        // NOTÍCIAS DO DIA: seletor de dias, sempre pela data do
+        // aparelho do visitante no fuso America/Belem. Os cartões
+        // da grade carregam data-dia
+        // (ISO) e data-edicao — ao escolher um dia, a grade mostra SÓ
+        // os cartões daquele dia; dia sem cartão mostra o estado vazio
+        // honesto. À meia-noite (conferência a cada minuto), o dia
+        // novo vira "Hoje" e o anterior desce para o seletor.
+        (function(){
+          var diasEl = document.getElementById('diaDias');
+          var statusEl = document.getElementById('diaStatus');
+          var vazioEl = document.getElementById('diaVazio');
+          var grid = document.getElementById('diaGrid');
+          if (!diasEl || !grid) return;
+          var TZ = 'America/Belem';
+          var cards = Array.prototype.slice.call(grid.querySelectorAll('.card[data-dia]'));
+          var itens = Array.prototype.slice.call(grid.querySelectorAll('[data-dia]'));
+          function hojeBelem(){
+            var partes = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+            var o = {};
+            partes.forEach(function(p){ o[p.type] = p.value; });
+            return new Date(Date.UTC(+o.year, +o.month - 1, +o.day, 12));
+          }
+          function iso(dt){
+            function z(n){ return (n < 10 ? '0' : '') + n; }
+            return dt.getUTCFullYear() + '-' + z(dt.getUTCMonth() + 1) + '-' + z(dt.getUTCDate());
+          }
+          function extenso(dt){
+            return new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(dt);
+          }
+          function curto(dt){
+            return new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' }).format(dt).replace(/\./g, '');
+          }
+          var hojeISO = '';
+          var selecionado = '';
+          function selecionar(alvo, dt, ehHoje){
+            selecionado = alvo;
+            var n = 0;
+            itens.forEach(function(c){
+              var mostra = c.getAttribute('data-dia') === alvo;
+              c.classList.toggle('dia-off', !mostra);
+              if (mostra && c.classList.contains('card')) n++;
+            });
+            if (vazioEl) vazioEl.hidden = n > 0;
+            /* cabeçalho-contador removido por ordem do dono (24-25/12/2026) */
+            diasEl.querySelectorAll('.dia-btn').forEach(function(b){
+              b.setAttribute('aria-pressed', b.getAttribute('data-dia') === alvo ? 'true' : 'false');
+            });
+          }
+          function montar(){
+            var base = hojeBelem();
+            hojeISO = iso(base);
+            diasEl.innerHTML = '';
+            for (var i = 0; i < 4; i++){
+              (function(i){
+                var dt = new Date(base.getTime() - i * 86400000);
+                var alvo = iso(dt);
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'dia-btn';
+                b.setAttribute('data-dia', alvo);
+                b.setAttribute('aria-pressed', 'false');
+                b.setAttribute('aria-label', 'Notícias de ' + extenso(dt));
+                var dw = document.createElement('span');
+                dw.className = 'dw';
+                dw.textContent = i === 0 ? 'Hoje' : curto(dt);
+                var dn = document.createElement('span');
+                dn.className = 'dn';
+                dn.textContent = dt.getUTCDate();
+                b.appendChild(dw);
+                b.appendChild(dn);
+                b.addEventListener('click', function(){ selecionar(alvo, dt, alvo === hojeISO); });
+                diasEl.appendChild(b);
+              })(i);
+            }
+            selecionar(hojeISO, base, true);
+          }
+          montar();
+          setInterval(function(){
+            if (iso(hojeBelem()) !== hojeISO) montar();
+          }, 60000);
+        })();
+      </script>
+      <script>
+  // Contador de PUBLICAÇÕES DO DIA (ordem de Giovani, 25/12/2026):
+  // bloco ao lado do contador de Visitantes, na faixa dos dias.
+  // VOLUME: conta os cards do dia corrente (America/Belem) dentro de
+  // #diaGrid — a mesma grade que alimenta o Feed Agora — ou seja, as
+  // matérias realmente no ar hoje (edições + extras/furos), sem
+  // nenhuma base inventada. RITMO: média real do dia até o momento =
+  // volume ÷ horas decorridas desde a meia-noite (America/Belem),
+  // com piso de 1h no denominador para a primeira hora do dia não
+  // distorcer a média. Recalcula a cada 60s (o ritmo anda com o
+  // relógio) e na virada do dia zera sozinho, porque a data de
+  // referência muda. Sem JavaScript o bloco fica em 0: o número
+  // nunca é decorativo.
+  (function(){
+    var numEl = document.getElementById('pubHojeNum');
+    var ritEl = document.getElementById('pubRitmo');
+    var bloco = document.getElementById('pubHoje');
+    if (!numEl || !ritEl) return;
+    function hojeBelem(){
+      try {
+        return new Intl.DateTimeFormat('en-CA', {timeZone:'America/Belem', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+      } catch(e){ return null; }
+    }
+    function horasBelem(){
+      try {
+        var partes = new Intl.DateTimeFormat('en-US', {timeZone:'America/Belem', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}).formatToParts(new Date());
+        var h = 0, m = 0, s = 0;
+        for (var i = 0; i < partes.length; i++){
+          if (partes[i].type === 'hour') h = parseInt(partes[i].value, 10) % 24;
+          if (partes[i].type === 'minute') m = parseInt(partes[i].value, 10);
+          if (partes[i].type === 'second') s = parseInt(partes[i].value, 10);
+        }
+        return h + m/60 + s/3600;
+      } catch(e){ return null; }
+    }
+    function atualizar(){
+      var hoje = hojeBelem();
+      if (!hoje) return;
+      var total = document.querySelectorAll('#diaGrid a.card[data-dia="' + hoje + '"]').length;
+      numEl.textContent = total.toLocaleString('pt-BR');
+      var horas = horasBelem();
+      var ritmo = (horas && horas > 0) ? total / Math.max(horas, 1) : 0;
+      var ritmoTxt = ritmo.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
+      ritEl.textContent = ritmoTxt + '/hora hoje';
+      if (bloco) bloco.setAttribute('aria-label', 'Publicações de hoje no portal: ' + total + ' até agora; ritmo médio de ' + ritmoTxt + ' publicações por hora hoje — ver as notícias de hoje');
+    }
+    // CORREÇÃO DE 26/12/2026 (Clarity): o quadro concentrou o único
+    // rage click do período (sessão de 25/12, 22:45) e 65% dos
+    // cliques mortos do PC — o visitante clica no contador esperando
+    // ver as notícias de hoje, e o quadro era inerte. Agora o quadro
+    // inteiro é um atalho INTERNO: clique ou Enter/Espaço rola até a
+    // seção de notícias do dia, dentro do portal (retenção).
+    function irParaNoticiasDoDia(){
+      var secao = document.getElementById('noticias-do-dia');
+      if (secao) secao.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+    if (bloco){
+      bloco.addEventListener('click', irParaNoticiasDoDia);
+      bloco.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); irParaNoticiasDoDia(); }
+      });
+    }
+    atualizar();
+    setInterval(atualizar, 60000);
+  })();
+  </script>
+<section class="cartao" id="noticias">
         <h2>Notícias do Dia — Região dos Lagos</h2>
         <div class="grade-noticias">
           <article class="cartao-noticia" data-braco="GAZETA RJ">
@@ -363,26 +871,12 @@
         </button>
       </section>
 
-      <section class="cartao">
-        <h2>Busca de CEP</h2>
-        <form class="cep" id="cepForm">
-          <input id="cepInput" inputmode="numeric" autocomplete="off" placeholder="Digite o CEP (ex.: 28950-000)" aria-label="CEP" />
-          <button type="submit">Buscar</button>
-        </form>
-        <div id="cepResultado" aria-live="polite"></div>
-      </section>
-
-      <section class="whats">
-        <strong>Receba as notícias da Gazeta no WhatsApp</strong>
-        <a href="https://chat.whatsapp.com/DU2ZaheSInK5gMTBQJBaWK" target="_blank" rel="noopener">Entrar no grupo A Gazeta Diária</a>
-      </section>
-
       <section class="cartao radio">
         <h2>Rádio A Gazeta Diária — ao vivo</h2>
         <p>A mesma rádio do portal principal, tocando aqui também — é um portal só.</p>
         <audio controls preload="none" src="https://stm2.matutos.com.br:10840/stream"></audio>
       </section>
-    </main>
+        </main>
 
     <footer>
       <div class="dentro">
@@ -390,42 +884,6 @@
         <p>Referência local do braço: Armação dos Búzios (RJ). Publicação e regras sob a direção de Giovani da Silva — Caximbo, editor-chefe.</p>
       </div>
     </footer>
-
-    <script>
-      // Faixa AGORA: data e hora reais (America/Sao_Paulo)
-      (function(){
-        var el = document.getElementById('agoraTexto');
-        function tick(){
-          try {
-            var fmt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-            el.textContent = fmt.format(new Date()) + ' — Armação dos Búzios · Região dos Lagos · RJ';
-          } catch(e){ el.textContent = new Date().toLocaleString('pt-BR'); }
-        }
-        tick(); setInterval(tick, 30000);
-      })();
-
-      // Busca de CEP via ViaCEP (mesma utilidade da home do portal)
-      (function(){
-        var form = document.getElementById('cepForm');
-        var input = document.getElementById('cepInput');
-        var out = document.getElementById('cepResultado');
-        form.addEventListener('submit', function(ev){
-          ev.preventDefault();
-          var cep = (input.value || '').replace(/\D/g, '');
-          if (cep.length !== 8){ out.textContent = 'Digite um CEP com 8 números.'; return; }
-          out.textContent = 'Buscando…';
-          fetch('https://viacep.com.br/ws/' + cep + '/json/', { headers: { 'Accept': 'application/json' } })
-            .then(function(r){ return r.json(); })
-            .then(function(d){
-              var resultado = (d && !d.erro) ? 'ok' : 'nao_encontrado';
-              if (typeof gtag === 'function') { gtag('event', 'obs_cep_consulta', { track: 'utilidade-buscador-cep', resultado: resultado, origem: 'braco_rj' }); }
-              if (!d || d.erro){ out.textContent = 'CEP não encontrado.'; return; }
-              out.textContent = (d.logradouro || '—') + ' · ' + (d.bairro || '—') + ' · ' + (d.localidade || '') + '/' + (d.uf || '');
-            })
-            .catch(function(){ out.textContent = 'Não foi possível consultar agora. Tente de novo.'; });
-        });
-      })();
-    </script>
 
     <script>
       // Contador REAL de visitas (autorizado pelo dono em 23/12/2026):
@@ -727,6 +1185,206 @@
         });
       })();
     </script>
+
+<script>
+      // Letreiro AGORA (correção aprovada pelo dono em 24/12/2026):
+      // o feed mostra as 10 ÚLTIMAS notícias publicadas no portal,
+      // montadas na hora a partir dos próprios cartões da grade de
+      // notícias do dia — nada de manchete fixa no código. Cada
+      // manchete do letreiro é clicável e abre a matéria DENTRO do
+      // portal, com o mesmo clique do cartão (quem abre é o painel
+      // de leitura). O primeiro item é a LIVE, que leva à TV do
+      // portal. O selo AGORA também é clicável: leva às notícias de
+      // hoje (seção #noticias-do-dia, com o dia vigente selecionado).
+      (function(){
+        var track = document.getElementById('tickerTrack');
+        if (!track) return;
+        var grid = document.getElementById('diaGrid');
+        var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.card[data-dia]')) : [];
+        function horaEdicao(c){ return parseInt((c.getAttribute('data-edicao') || '0'), 10) || 0; }
+        function tituloDe(c){
+          var h = c.querySelector('h3');
+          return h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+        }
+        // Mais recentes primeiro: maior data-dia; dentro do dia, a
+        // edição mais tardia; dentro da edição, a ordem dos cartões.
+        var ordenados = cards.map(function(c, i){ return { c: c, i: i }; }).sort(function(a, b){
+          var da = a.c.getAttribute('data-dia') || '', db = b.c.getAttribute('data-dia') || '';
+          if (da !== db) return da < db ? 1 : -1;
+          var ha = horaEdicao(a.c), hb = horaEdicao(b.c);
+          if (ha !== hb) return hb - ha;
+          return a.i - b.i;
+        }).slice(0, 10);
+        function bullet(){
+          var i = document.createElement('i');
+          i.textContent = '●';
+          return i;
+        }
+        track.innerHTML = '';
+        var live = document.createElement('a');
+        live.href = 'tv.html';
+        live.setAttribute('data-track', 'ticker-ao-vivo-tv');
+        live.appendChild(bullet());
+        live.appendChild(document.createTextNode(' AO VIVO — Observatório Ao Vivo'));
+        track.appendChild(live);
+        ordenados.forEach(function(o){
+          var titulo = tituloDe(o.c);
+          if (!titulo) return;
+          var a = document.createElement('a');
+          a.href = '#noticias-do-dia';
+          a.setAttribute('data-ticker-card', o.c.getAttribute('data-track') || '');
+          a.setAttribute('data-track', 'ticker-noticia');
+          a.appendChild(bullet());
+          a.appendChild(document.createTextNode(' ' + titulo));
+          track.appendChild(a);
+        });
+        // Clique numa manchete do letreiro = clique no cartão dela:
+        // quem abre a matéria no painel de leitura é o próprio cartão.
+        track.addEventListener('click', function(ev){
+          var a = ev.target && ev.target.closest ? ev.target.closest('a[data-ticker-card]') : null;
+          if (!a || !grid) return;
+          var chave = a.getAttribute('data-ticker-card');
+          if (!chave) return;
+          var alvo = grid.querySelector('.card[data-track="' + chave + '"]');
+          if (alvo){ ev.preventDefault(); alvo.click(); }
+        });
+        // Duplica a faixa para o letreiro rolar sem corte. A cópia é
+        // só visual: fica fora do teclado e dos leitores de tela.
+        Array.prototype.slice.call(track.children).forEach(function(item){
+          var copia = item.cloneNode(true);
+          copia.setAttribute('aria-hidden', 'true');
+          copia.setAttribute('tabindex', '-1');
+          track.appendChild(copia);
+        });
+        // Selo AGORA: garante o dia vigente selecionado na seção
+        // (o salto para #noticias-do-dia é o próprio href do selo).
+        var tag = document.querySelector('.ticker-tag');
+        if (tag) tag.addEventListener('click', function(){
+          var hoje = document.querySelector('#diaDias .dia-btn');
+          if (hoje && hoje.getAttribute('aria-pressed') !== 'true') hoje.click();
+        });
+      })();
+
+      // Data do cabeçalho AUTOMÁTICA (correção de 22/12/2026 —
+      // auditorias das 13h e das 16h): o texto era FIXO ("domingo,
+      // 20 de dezembro de 2026") e ficou errado nos dias seguintes.
+      // Agora a data é a do dia da visita, por extenso em pt-BR,
+      // no fuso America/Belem — o mesmo formato da casa. O texto
+      // no HTML é só o reserva para quando o script não roda.
+      (function(){
+        var el = document.getElementById('dataHoje');
+        if (!el) return;
+        try{
+          el.textContent = new Intl.DateTimeFormat('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'America/Belem' }).format(new Date());
+        }catch(e){}
+      })();
+
+      // Marca a próxima edição do dia (horário de Belém)
+      (function(){
+        try{
+          var slots = [7,10,13,16,19,22];
+          var now = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Belem'}));
+          var h = now.getHours();
+          var next = null;
+          for (var i=0;i<slots.length;i++){ if (slots[i] > h){ next = slots[i]; break; } }
+          var chips = document.querySelectorAll('.hora');
+          chips.forEach(function(c){
+            if (next !== null && parseInt(c.getAttribute('data-h'),10) === next) c.classList.add('next');
+          });
+          var lbl = document.getElementById('proxEdicao');
+          if (lbl) lbl.textContent = next !== null ? ('· próxima: ' + next + 'h') : '· última de hoje: 22h';
+        }catch(e){}
+      })();
+
+      // Enquete (prévia: registra a escolha na tela)
+      (function(){
+        var btns = document.querySelectorAll('.enquete button[data-voto]');
+        var msg = document.getElementById('votouMsg');
+        btns.forEach(function(b){
+          b.addEventListener('click', function(){
+            btns.forEach(function(x){ x.classList.remove('sel'); });
+            b.classList.add('sel');
+            if (msg){ msg.textContent = 'Você votou: ' + b.getAttribute('data-voto') + '. Obrigado por participar!'; msg.classList.add('show'); }
+          });
+        });
+      })();
+
+      // Busca: resultados no topo do fluxo, no "pezinho" da busca
+      // (correção do dono, 25/12/2026 — ele buscou "josemira" e a
+      // página o jogou na visão do dia, sem mostrar a matéria dela,
+      // que é de outro dia). Ao buscar um termo, TODOS os cartões que
+      // casam com o termo — de TODOS os dias, sem depender do dia
+      // selecionado na grade — aparecem na seção #buscaResultados,
+      // logo abaixo da barra de busca, sem rolar o portal inteiro.
+      // Os resultados são CLONES dos cartões: o original fica intacto
+      // na grade (filtro de dia, contadores e algoritmo leem os
+      // originais). O clique no clone dispara o clique do cartão
+      // original — abre o leitor dentro do portal e conta a abertura
+      // no algoritmo, igual a um clique normal. Matéria repetida em
+      // mais de uma grade entra UMA vez (chave: data-pagina).
+      // A linha em #buscaMsg segue no formato que a telemetria de
+      // buscas do algoritmo de leitura lê (registrarBusca).
+      (function(){
+        var form = document.getElementById('busca');
+        var input = document.getElementById('buscaTxt');
+        var msg = document.getElementById('buscaMsg');
+        var res = document.getElementById('buscaResultados');
+        var resMsg = document.getElementById('buscaResMsg');
+        var resGrid = document.getElementById('buscaResGrid');
+        var limparBtn = document.getElementById('buscaLimpar');
+        if (!form || !input) return;
+        function norm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+        function limparBusca(){
+          if (resGrid) resGrid.innerHTML = '';
+          if (resMsg) resMsg.textContent = '';
+          if (res) res.hidden = true;
+          if (msg){ msg.textContent=''; msg.classList.remove('show'); }
+        }
+        form.addEventListener('submit', function(ev){
+          ev.preventDefault();
+          var termo = input.value.trim();
+          var q = norm(termo);
+          if (!q){ limparBusca(); return; }
+          if (resGrid) resGrid.innerHTML = '';
+          var vistos = {};
+          var n = 0;
+          document.querySelectorAll('.card').forEach(function(c){
+            if (c.hasAttribute('data-busca-clone')) return;
+            var hit = norm((c.getAttribute('data-t') || '') + ' ' + c.textContent).indexOf(q) !== -1;
+            if (!hit) return;
+            var chave = c.getAttribute('data-pagina') || c.getAttribute('data-track') || norm(c.textContent).slice(0, 80);
+            if (vistos[chave]) return;
+            vistos[chave] = 1;
+            n++;
+            if (resGrid){
+              var cl = c.cloneNode(true);
+              cl.removeAttribute('id');
+              cl.classList.remove('dia-off');
+              cl.classList.remove('hidden-card');
+              cl.classList.remove('busca-hit');
+              cl.setAttribute('data-busca-clone', '1');
+              (function(orig){
+                cl.addEventListener('click', function(e2){ e2.preventDefault(); orig.click(); });
+              })(c);
+              resGrid.appendChild(cl);
+            }
+          });
+          if (resMsg){
+            resMsg.textContent = n ? (n + (n === 1 ? ' resultado' : ' resultados') + ' para \u201C' + termo + '\u201D') : ('Nenhuma notícia encontrada para \u201C' + termo + '\u201D.');
+          }
+          if (res) res.hidden = false;
+          if (msg){
+            msg.textContent = n ? (n + (n === 1 ? ' manchete encontrada' : ' manchetes encontradas') + ' nesta página para \u201C' + termo + '\u201D.') : ('Nenhuma manchete encontrada nesta página para \u201C' + termo + '\u201D.');
+            msg.classList.add('show');
+          }
+          if (res) res.scrollIntoView({ behavior:'smooth', block:'start' });
+        });
+        if (limparBtn) limparBtn.addEventListener('click', function(){ input.value = ''; limparBusca(); input.focus(); });
+        input.addEventListener('input', function(){
+          if (!input.value.trim()) limparBusca();
+        });
+      })();
+</script>
 
 <!-- AGENTE FLUTUANTE — HOME (30/12/2026): versão COM TRANSPARÊNCIA (canal alfa); elemento único com som; entra parada; fala uma vez no toque, boca e áudio juntos; sem link; sem retorno -->
 <style>
