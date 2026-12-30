@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rj.agazetadiaria.com.br/sitemap.xml
+Sitemap: https://rj.agazetadiaria.com.br/sitemap-noticias.xml

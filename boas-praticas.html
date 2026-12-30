@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guia de Boas Práticas — Observatório Online | A Gazeta Diária</title>
+<meta name="description" content="Guia de Boas Práticas do Observatório Online · A Gazeta Diária: as regras curtas que a redação segue todos os dias — apuração, imagem, correção, publicidade e IA identificadas, atendimento ao leitor e ao anunciante e conduta nas redes." />
+<meta property="og:title" content="Guia de Boas Práticas — Observatório Online" />
+<meta property="og:description" content="O que a gente faz, escrito do jeito que a gente faz: regra curta e o porquê de cada uma." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://agazetadiaria.com.br/boas-praticas.html" />
+<meta property="og:image" content="https://agazetadiaria.com.br/assets/og-boas-praticas.jpg" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Guia de Boas Práticas — Observatório Online" />
+<meta name="twitter:description" content="O que a gente faz, escrito do jeito que a gente faz: regra curta e o porquê de cada uma." />
+<meta name="twitter:image" content="https://agazetadiaria.com.br/assets/og-boas-praticas.jpg" />
+
+<link rel="icon" href="assets/logo.png?v=20261223" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+<style>
+  /* Pele do braço RJ (Região dos Lagos): fundo rosa-bebê #FFF0F5, marinho e vermelho da casa — estrutura idêntica ao portal principal. */
+  :root{
+    --navy:#081028; --navy-2:#0d1838; --red:#E02028; --red-dark:#b3121a;
+    --ink:#101828; --muted:#5b6b84; --line:#ffd9e4; --bg:#FFF0F5;
+    --surface:#ffffff; --surface-2:#fff7fa; --sec:#ffd9e4;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Source Serif 4",Georgia,serif;background:var(--bg);color:var(--ink)}
+  h1,h2,h3,h4,.ui{font-family:"Libre Franklin",system-ui,sans-serif}
+  a{color:var(--red-dark)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+  /* ---------- topo ---------- */
+  .topo{background:var(--navy);color:#fff}
+  .topo-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .topo img{width:44px;height:44px;object-fit:contain}
+  .topo .marca{line-height:1.05}
+  .topo .marca b{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:1.06rem;letter-spacing:.01em;text-transform:uppercase}
+  .topo .marca span{display:block;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--sec);text-transform:uppercase}
+  .topo .voltar{margin-left:auto;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.86rem;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:9px 14px;border-radius:10px;white-space:nowrap}
+  .topo .voltar:hover{background:rgba(255,255,255,.08)}
+
+  /* ---------- capa ---------- */
+  .capa{background:var(--surface);border-bottom:1px solid var(--line)}
+  .capa-faixa{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);height:64px;border-bottom:5px solid var(--red)}
+  .capa-in{padding:52px 0 56px}
+  .capa .veiculo{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+  .capa h1{margin:0;font-size:clamp(2.4rem,6.5vw,4rem);font-weight:900;line-height:1.04;letter-spacing:-.015em;color:var(--navy)}
+  .capa .lema{margin:22px 0 0;font-size:clamp(1.08rem,2.4vw,1.3rem);font-style:italic;color:var(--muted);max-width:560px;line-height:1.5}
+  .capa .edicao{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line);font-family:"Libre Franklin",system-ui,sans-serif;font-size:.92rem;font-weight:700;color:var(--navy);letter-spacing:.03em}
+  .capa .edicao span{color:var(--muted);font-weight:500}
+
+  /* ---------- blocos de texto ---------- */
+  main{padding:44px 0 8px}
+  .bloco{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:34px 36px;margin:0 0 26px}
+  @media(max-width:640px){.bloco{padding:26px 22px}}
+  .bloco h2{margin:0 0 6px;font-size:1.55rem;font-weight:900;color:var(--navy);line-height:1.2}
+  .bloco p{font-size:1.06rem;line-height:1.72;margin:0 0 14px}
+  .bloco p:last-child{margin-bottom:0}
+  .eyebrow{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+
+  /* ---------- sumário ---------- */
+  .sumario{list-style:none;margin:10px 0 0;padding:0}
+  .sumario li{border-top:1px solid var(--line)}
+  .sumario li:first-child{border-top:0}
+  .sumario a{display:flex;align-items:baseline;gap:16px;padding:13px 2px;text-decoration:none;color:var(--navy)}
+  .sumario a:hover{color:var(--red-dark)}
+  .sumario .n{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:1.25rem;color:var(--red);min-width:44px}
+  .sumario .t{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;font-size:1.02rem;line-height:1.3}
+  .sumario .s{display:block;font-family:"Source Serif 4",Georgia,serif;font-weight:400;font-size:.92rem;color:var(--muted);margin-top:2px}
+
+  /* ---------- capítulos ---------- */
+  .cap{margin:0 0 26px}
+  .cap-head{display:flex;align-items:flex-start;gap:20px;margin:38px 0 4px}
+  .cap-num{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:3rem;line-height:.95;color:var(--navy);border-bottom:5px solid var(--red);padding-bottom:6px}
+  .cap-head h2{margin:4px 0 0;font-size:1.6rem;font-weight:900;color:var(--navy);line-height:1.18}
+  .item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 36px;margin:16px 0 0}
+  @media(max-width:640px){.item{padding:22px}}
+  .item h3{margin:0 0 12px;font-size:1.18rem;font-weight:800;color:var(--navy);line-height:1.3}
+  .item h3 .in{color:var(--red);margin-right:8px}
+  .item p{font-size:1.05rem;line-height:1.72;margin:0 0 14px}
+  .item p:last-child{margin-bottom:0}
+  .item p.porque{font-size:.99rem;color:var(--muted)}
+  .item p.porque strong{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-right:8px}
+
+  /* ---------- caixas de destaque ---------- */
+  .caixa{background:var(--surface-2);border-left:5px solid var(--red);border-radius:0 12px 12px 0;padding:20px 24px;margin:18px 0 4px}
+  .caixa h4{margin:0 0 8px;font-size:1rem;font-weight:800;color:var(--navy)}
+  .caixa p{font-size:1rem;line-height:1.65;margin:0}
+
+  .fundamentos{background:var(--navy);color:#fff;border-radius:16px;padding:30px 36px;margin:16px 0 0}
+  @media(max-width:640px){.fundamentos{padding:24px 22px}}
+  .fundamentos h3{margin:0 0 12px;font-size:1.15rem;font-weight:800;color:#fff}
+  .fundamentos p{font-size:1.02rem;line-height:1.7;margin:0;color:#e8edf6}
+  .fundamentos a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .fundamentos strong{color:#fff}
+
+  /* ---------- fale com a redação / rodapé ---------- */
+  .contato{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px 36px;margin:0 0 34px;text-align:left}
+  @media(max-width:640px){.contato{padding:24px 22px}}
+  .contato h2{margin:0 0 10px;font-size:1.4rem;font-weight:900;color:var(--navy)}
+  .contato p{font-size:1.05rem;line-height:1.7;margin:0 0 10px}
+  .contato .tel{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:1.3rem;color:var(--red-dark)}
+  footer{background:var(--navy);color:var(--sec);padding:30px 0 36px;margin-top:8px}
+  footer .f-in{display:flex;gap:14px;align-items:flex-start}
+  footer img{width:36px;height:36px;object-fit:contain}
+  footer p{margin:6px 0 0;font-size:.86rem;line-height:1.5}
+  footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<!-- PREVIA-BANNER: remover quando o Giovani aprovar o guia -->
+<div style="background:#E02028;color:#fff;font-family:'Libre Franklin',system-ui,sans-serif;font-weight:800;font-size:.9rem;text-align:center;padding:10px 14px;letter-spacing:.02em">PRÉVIA — Guia de Boas Práticas em conferência. Ainda não divulgado na página inicial do portal.</div>
+
+<header class="topo">
+  <div class="wrap topo-in">
+    <img src="assets/logo.png?v=20261223" alt="Observatório Online" />
+    <div class="marca"><b>Observatório Online</b><span>A Gazeta Diária</span></div>
+    <a class="voltar" href="index.html">← Voltar ao portal</a>
+  </div>
+</header>
+
+<!-- ================= CAPA ================= -->
+<section class="capa">
+  <div class="capa-faixa"></div>
+  <div class="wrap capa-in">
+    <p class="veiculo">Observatório Online · A Gazeta Diária</p>
+    <h1>Guia de<br />Boas Práticas</h1>
+    <p class="lema">Primeiro a verdade. Depois a clareza. Por último, a elegância da apresentação.</p>
+    <p class="edicao">1ª edição — dezembro de 2026 <span>· Canaã dos Carajás, Pará</span></p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <!-- ================= APRESENTAÇÃO ================= -->
+    <section class="bloco" id="apresentacao">
+      <p class="eyebrow">Apresentação</p>
+      <h2>O que a gente faz, escrito do jeito que a gente faz</h2>
+      <p>Este guia não inventa regra nova: ele <strong>escreve as práticas que esta redação já segue todos os dias</strong>, em seis edições diárias, no portal e nas redes. Cada prática vem em duas linhas: a regra curta — e o porquê dela.</p>
+      <p>Ele é o companheiro de trabalho do nosso Código de Ética e Conduta: o código traz os princípios e os fundamentos; este guia mostra como eles viram gesto concreto na apuração, na imagem, na correção, no anúncio e no atendimento. Se uma prática mudar, este guia muda junto — e a data da mudança fica registrada.</p>
+      <div class="fundamentos">
+        <h3>Nossa base</h3>
+        <p>As práticas deste guia executam a base declarada do nosso jornalismo: o <strong>Código de Ética dos Jornalistas Brasileiros, da FENAJ</strong> (<a href="https://fenaj.org.br/codigo-de-etica-dos-jornalistas-brasileiros/" target="_blank" rel="noopener">texto oficial na FENAJ</a>), a <strong>Lei nº 13.188/2015</strong> (direito de resposta e retificação) e, na publicidade, o <strong>Código Brasileiro de Autorregulamentação Publicitária, do CONAR</strong> (<a href="https://www.conar.org.br/codigos" target="_blank" rel="noopener">códigos oficiais no CONAR</a>).</p>
+      </div>
+    </section>
+
+    <!-- ================= SUMÁRIO ================= -->
+    <section class="bloco" id="sumario">
+      <p class="eyebrow">Sumário</p>
+      <h2>As práticas, por área</h2>
+      <ol class="sumario">
+        <li><a href="#cap01"><span class="n">01</span><span class="t">Apuração e fontes oficiais<span class="s">Fonte na origem, atualidade conferida, contraditório e texto próprio</span></span></a></li>
+        <li><a href="#cap02"><span class="n">02</span><span class="t">Imagem: pertinência e crédito<span class="s">A foto é do assunto da matéria — e toda foto tem crédito</span></span></a></li>
+        <li><a href="#cap03"><span class="n">03</span><span class="t">Correção transparente<span class="s">Errou, corrige na hora, sinalizado — e o conteúdo verdadeiro não sai sob pressão</span></span></a></li>
+        <li><a href="#cap04"><span class="n">04</span><span class="t">Publicidade e IA identificadas<span class="s">Anúncio é anúncio; conteúdo de IA é declarado como IA</span></span></a></li>
+        <li><a href="#cap05"><span class="n">05</span><span class="t">Atendimento ao leitor<span class="s">Debate em toda edição, comentário respondido e canal direto com a redação</span></span></a></li>
+        <li><a href="#cap06"><span class="n">06</span><span class="t">Relação com anunciantes e clientes<span class="s">Informação precisa, contrato e prazo respeitados, sem promessa de venda</span></span></a></li>
+        <li><a href="#cap07"><span class="n">07</span><span class="t">Relação com concorrentes e colegas<span class="s">Respeito ao trabalho alheio e nenhum número sem conferência</span></span></a></li>
+        <li><a href="#cap08"><span class="n">08</span><span class="t">Conduta nas redes do veículo<span class="s">Todas as redes, a mesma verdade, conferida antes de afirmar</span></span></a></li>
+      </ol>
+    </section>
+
+    <!-- ================= 01 ================= -->
+    <section class="cap" id="cap01">
+      <div class="cap-head"><div class="cap-num">01</div><h2>Apuração e<br />fontes oficiais</h2></div>
+      <article class="item">
+        <h3><span class="in">1.</span>Fonte oficial, conferida na origem</h3>
+        <p>Toda matéria parte da fonte oficial ou primária — órgão, documento, dado ou pessoa que produziu a informação — aberta e conferida na origem, nunca de trecho solto, print solto ou republicação de terceiro.</p>
+        <p class="porque"><strong>Por quê</strong>Republicação sem checagem multiplica o erro de quem errou primeiro. Na origem, o erro é nosso para evitar — não para repetir.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">2.</span>Atualidade conferida (Gate de Atualidade)</h3>
+        <p>Fonte com 48 horas ou mais é reavaliada antes de qualquer republicação. Matéria antiga não volta sem fato novo comprovado — e, quando volta, a manchete é a do fato novo.</p>
+        <p class="porque"><strong>Por quê</strong>Notícia velha com roupa nova engana o leitor e queima a confiança que sustenta o portal.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">3.</span>Contraditório sempre</h3>
+        <p>Quem é citado em acusação é ouvido antes de publicar — ou a matéria registra, com todas as letras, que foi procurado e não respondeu.</p>
+        <p class="porque"><strong>Por quê</strong>O outro lado não é favor: é metade da apuração. Sem ele, a matéria está incompleta, não corajosa.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">4.</span>Não confirmado se publica como não confirmado</h3>
+        <p>O que ainda não foi confirmado entra identificado como não confirmado — nunca vestido de fato. Número sem fonte verificada não entra: escrevemos “sem dado” em vez de estimar.</p>
+        <p class="porque"><strong>Por quê</strong>O leitor perdoa a espera; não perdoa a certeza falsa. E número inventado, uma vez publicado, vira “verdade” na boca de todo mundo.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">5.</span>Texto próprio, sempre</h3>
+        <p>Fato não tem dono — mas texto e foto têm. Material de terceiros é reescrito com palavras próprias e creditado; nunca copiado como se fosse nosso.</p>
+        <p class="porque"><strong>Por quê</strong>Além de respeito a quem produziu, texto próprio obriga a entender o fato antes de contar. Quem copia, republica sem apurar.</p>
+      </article>
+    </section>
+
+    <!-- ================= 02 ================= -->
+    <section class="cap" id="cap02">
+      <div class="cap-head"><div class="cap-num">02</div><h2>Imagem: pertinência<br />e crédito</h2></div>
+      <article class="item">
+        <h3><span class="in">6.</span>A foto é o sujeito da matéria</h3>
+        <p>A imagem de cada matéria retrata o assunto dela, na mesma esfera: matéria municipal, imagem do município; matéria nacional, imagem do órgão ou da pessoa nacional. Imagem genérica ou de outra esfera não publica — sem imagem pertinente, a matéria espera.</p>
+        <p class="porque"><strong>Por quê</strong>Foto errada é informação errada: o leitor “vê” um fato que não é o da matéria. Pertinência é regra bloqueante, não preferência.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">7.</span>Toda imagem tem crédito</h3>
+        <p>A fonte de cada foto é conferida e creditada. Material da Prefeitura de Canaã dos Carajás é creditado de forma curta e conhecida: <strong>“Ascom”</strong>.</p>
+        <p class="porque"><strong>Por quê</strong>Crédito é a assinatura da origem: diz ao leitor de onde veio a imagem e respeita quem a produziu.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">8.</span>Capa nunca se repete</h3>
+        <p>Nenhuma capa, miniatura ou imagem de destaque se repete entre matérias e edições. Cada fato tem a sua imagem, conferida uma a uma antes de subir.</p>
+        <p class="porque"><strong>Por quê</strong>Capa repetida parece notícia repetida — e notícia repetida sem fato novo é exatamente o que a gente não faz.</p>
+      </article>
+    </section>
+
+    <!-- ================= 03 ================= -->
+    <section class="cap" id="cap03">
+      <div class="cap-head"><div class="cap-num">03</div><h2>Correção transparente</h2></div>
+      <article class="item">
+        <h3><span class="in">9.</span>Errou, corrige na hora — e sinalizado</h3>
+        <p>Erro factual é corrigido com agilidade, na mesma rodada, no portal e nas redes, com a alteração sinalizada e explicada no próprio texto. Nada de corrigir escondido.</p>
+        <p class="porque"><strong>Por quê</strong>Correção visível é prova de seriedade; correção escondida é segunda falta sobre a primeira.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">10.</span>Direito de resposta garantido</h3>
+        <p>Quem foi citado ou se sentir atingido tem direito de resposta gratuito e proporcional, com o destaque correspondente ao da matéria, nos termos da Lei nº 13.188/2015.</p>
+        <p class="porque"><strong>Por quê</strong>É lei — e é justo. A resposta do atingido faz parte da história completa.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">11.</span>Conteúdo verdadeiro não sai sob pressão</h3>
+        <p>Não removemos conteúdo verdadeiro por pedido, pressão ou solicitação de autoridade, anunciante ou citado. Conteúdo só sai se for falso ou inexato — corrigido ou retificado, com sinalização — ou por determinação judicial.</p>
+        <p class="porque"><strong>Por quê</strong>Quem pode mandar apagar a verdade hoje, manda apagar qualquer coisa amanhã. O caminho de quem se sente atingido é a resposta, com o mesmo destaque.</p>
+      </article>
+    </section>
+
+    <!-- ================= 04 ================= -->
+    <section class="cap" id="cap04">
+      <div class="cap-head"><div class="cap-num">04</div><h2>Publicidade e IA<br />identificadas</h2></div>
+      <article class="item">
+        <h3><span class="in">12.</span>Publicidade é identificada como publicidade</h3>
+        <p>Anúncio é sempre identificado como anúncio, em qualquer página e em qualquer rede — nunca disfarçado de jornalismo, como manda o Código do CONAR. Todo anúncio é validado antes de entrar no ar: produto, preço e anunciante reais e comprováveis.</p>
+        <p class="porque"><strong>Por quê</strong>O leitor que descobre um anúncio disfarçado não desconfia do anúncio: desconfia do jornal inteiro.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">13.</span>Conteúdo de IA é identificado como IA</h3>
+        <p>A inteligência artificial é suporte técnico desta casa, sob supervisão e responsabilidade 100% humana. Conteúdo gerado ou auxiliado por IA é identificado como tal — inclusive os apresentadores virtuais, personagens de IA apresentados ao público exatamente assim.</p>
+        <p class="porque"><strong>Por quê</strong>Transparência sobre o método protege a confiança no conteúdo. Quem esconde a ferramenta perde o crédito do resultado.</p>
+      </article>
+    </section>
+
+    <!-- ================= 05 ================= -->
+    <section class="cap" id="cap05">
+      <div class="cap-head"><div class="cap-num">05</div><h2>Atendimento ao leitor</h2></div>
+      <article class="item">
+        <h3><span class="in">14.</span>Debate e enquete em toda edição</h3>
+        <p>Cada edição abre espaço garantido para a opinião do morador, com debate e enquete sobre a matéria de maior interesse da comunidade.</p>
+        <p class="porque"><strong>Por quê</strong>A notícia é nossa para apurar; a conversa é da cidade. Portal que só fala, sem ouvir, vira alto-falante.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">15.</span>Comentário é respondido; correção pedida é apurada</h3>
+        <p>Respondemos aos comentários na voz do Observatório e apuramos toda correção apontada por leitor. Correção procedente entra no ar com a sinalização devida.</p>
+        <p class="porque"><strong>Por quê</strong>O leitor que aponta um erro está trabalhando de graça pela nossa qualidade. O mínimo é responder — e corrigir quando ele tem razão.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">16.</span>Canal direto e material pronto para compartilhar</h3>
+        <p>A redação atende pelo WhatsApp oficial — (94) 99100-5441 — e deixa pronto, a cada edição, o pacote de compartilhamento (imagem + link da matéria no portal), para o morador despachar nos seus grupos a partir do portal.</p>
+        <p class="porque"><strong>Por quê</strong>Quem compartilha é o nosso distribuidor voluntário. Facilitar a vida dele é parte do serviço, não favor.</p>
+      </article>
+    </section>
+
+    <!-- ================= 06 ================= -->
+    <section class="cap" id="cap06">
+      <div class="cap-head"><div class="cap-num">06</div><h2>Relação com anunciantes<br />e clientes</h2></div>
+      <article class="item">
+        <h3><span class="in">17.</span>Informação precisa sobre o que se vende</h3>
+        <p>Quem anuncia recebe informação precisa sobre formatos, espaços, prazos e condições — sem inflar número, sem prometer o que não controlamos. Número de audiência só é citado quando foi conferido na fonte.</p>
+        <p class="porque"><strong>Por quê</strong>Cliente conquistado com número inflado é cliente perdido na primeira conferência — e com razão.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">18.</span>Contrato e prazo são respeitados</h3>
+        <p>O que foi combinado com o cliente — veiculação, prazo, formato e condição — é cumprido como combinado. Valores, projetos e estratégias que o cliente compartilha conosco são tratados com confidencialidade.</p>
+        <p class="porque"><strong>Por quê</strong>A nossa palavra comercial vale o mesmo que a nossa palavra jornalística: é uma só.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">19.</span>Sem promessa de venda garantida</h3>
+        <p>A publicidade desta casa leva o público até a porta do anunciante, com visibilidade real e mensurável. Não prometemos venda garantida a ninguém — nem em proposta, nem em conversa.</p>
+        <p class="porque"><strong>Por quê</strong>Venda depende do produto, do preço e do atendimento do anunciante. Prometer o que não é nosso para entregar é o primeiro passo para o conflito.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">20.</span>Anúncio não compra jornalismo</h3>
+        <p>Anunciante não recebe tratamento editorial diferenciado: o mesmo critério vale para aliado e adversário, anuncie ou não anuncie. Cadastro de produto e de anúncio entra no ar somente após validação da direção da casa.</p>
+        <p class="porque"><strong>Por quê</strong>No dia em que o anúncio comprar a notícia, os dois perdem o valor: a notícia vira suspeita e o anúncio, invisível.</p>
+      </article>
+    </section>
+
+    <!-- ================= 07 ================= -->
+    <section class="cap" id="cap07">
+      <div class="cap-head"><div class="cap-num">07</div><h2>Relação com concorrentes<br />e colegas</h2></div>
+      <article class="item">
+        <h3><span class="in">21.</span>Nenhuma afirmação enganosa sobre concorrente</h3>
+        <p>Respeitamos o trabalho dos colegas e concorrentes: nunca fazemos afirmação que saibamos ser enganosa sobre o trabalho, o produto ou o serviço de outro veículo.</p>
+        <p class="porque"><strong>Por quê</strong>Concorrência se vence com trabalho melhor, não com versão pior sobre o outro. E quem mente sobre o concorrente, mente sobre qualquer coisa.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">22.</span>Comparação só com número conferido</h3>
+        <p>Quando medimos a nós mesmos e ao mercado, usamos número conferido na fonte, com data e método. O que não pode ser conferido é dito como não conferido — nunca estimado.</p>
+        <p class="porque"><strong>Por quê</strong>A régua que a gente usa para se medir é a mesma que usamos para medir os outros. Sem isso, comparação vira torcida.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">23.</span>Material de colega é creditado</h3>
+        <p>Quando um fato chega por outro veículo, abrimos a origem, checamos na fonte e creditamos quem produziu o material que usamos — foto, vídeo ou informação exclusiva.</p>
+        <p class="porque"><strong>Por quê</strong>Crédito é a moeda de respeito entre redações. Quem credita hoje é creditado amanhã.</p>
+      </article>
+    </section>
+
+    <!-- ================= 08 ================= -->
+    <section class="cap" id="cap08">
+      <div class="cap-head"><div class="cap-num">08</div><h2>Conduta nas redes<br />do veículo</h2></div>
+      <article class="item">
+        <h3><span class="in">24.</span>Todas as redes, a mesma verdade</h3>
+        <p>Publicamos em todas as redes do veículo, com o mesmo fato e o mesmo rigor em cada uma. Antes de afirmar que algo entrou no ar, conferimos na própria rede.</p>
+        <p class="porque"><strong>Por quê</strong>Nenhuma rede é “a de verdade” e as outras, rascunho. E publicação só é publicação quando está no ar — não quando foi programada.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">25.</span>A conta do veículo fala como veículo</h3>
+        <p>Nos perfis do Observatório, quem fala é o Observatório: informação, serviço e debate. Opinião, quando publicada, é identificada como opinião e assinada por quem a escreveu.</p>
+        <p class="porque"><strong>Por quê</strong>O seguidor segue o veículo pela notícia. Opinião disfarçada de notícia corrói exatamente o que ele veio buscar.</p>
+      </article>
+      <article class="item">
+        <h3><span class="in">26.</span>Formato conferido antes de subir</h3>
+        <p>Dimensões, legibilidade e peso de cada imagem e vídeo são conferidos antes da publicação, no formato certo de cada rede.</p>
+        <p class="porque"><strong>Por quê</strong>Conteúdo certo no formato errado chega cortado, ilegível ou nem chega. Conferir antes é mais rápido que corrigir depois.</p>
+      </article>
+    </section>
+
+    <!-- ================= FALE COM A REDAÇÃO ================= -->
+    <section class="contato" id="contato">
+      <p class="eyebrow">Fale com a redação</p>
+      <h2>Viu a gente fora destas práticas? Cobre da gente</h2>
+      <p>Este guia é público para poder ser cobrado. Se alguma prática acima não foi cumprida, fale com a redação pelo WhatsApp oficial:</p>
+      <p class="tel">(94) 99100-5441</p>
+      <p>Correção procedente entra no ar com a sinalização devida.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <img src="assets/logo.png?v=20261223" alt="" />
+    <div>
+      <p><strong style="color:#fff">Observatório Online · A Gazeta Diária</strong> — Canaã dos Carajás, Pará.</p>
+      <p>Guia de Boas Práticas · 1ª edição — dezembro de 2026 · Última atualização: 25 de dezembro de 2026.</p>
+      <p>Base: <a href="https://fenaj.org.br/codigo-de-etica-dos-jornalistas-brasileiros/" target="_blank" rel="noopener">Código de Ética dos Jornalistas Brasileiros (FENAJ)</a> · Lei nº 13.188/2015 · <a href="https://www.conar.org.br/codigos" target="_blank" rel="noopener">Código Brasileiro de Autorregulamentação Publicitária (CONAR)</a>.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vagas de Emprego — Observatório Online | A Gazeta Diária</title>
+<meta name="description" content="Quadro de Vagas de Emprego do Observatório Online: oportunidades em Canaã dos Carajás, Parauapebas, Marabá, Curionópolis, Tucumã, Xinguara e nas capitais mapeadas, coletadas de fontes oficiais (SINE e quadros oficiais das empresas) e atualizadas duas vezes ao dia." />
+<meta property="og:title" content="Vagas de Emprego — Observatório Online" />
+<meta property="og:description" content="Vagas reais de fontes oficiais para Canaã dos Carajás, Sudeste do Pará e capitais mapeadas. Busque por cargo, cidade e área." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://agazetadiaria.com.br/vagas.html" />
+<meta property="og:image" content="https://agazetadiaria.com.br/assets/og-vagas.jpg" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Vagas de Emprego — Observatório Online" />
+<meta name="twitter:description" content="Vagas reais de fontes oficiais para Canaã dos Carajás, Sudeste do Pará e capitais mapeadas. Busque por cargo, cidade e área." />
+<meta name="twitter:image" content="https://agazetadiaria.com.br/assets/og-vagas.jpg" />
+
+<link rel="icon" href="assets/logo.png?v=20261223" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+<style>
+  /* Pele do braço RJ (Região dos Lagos): fundo rosa-bebê #FFF0F5, marinho e vermelho da casa — estrutura idêntica ao portal principal. */
+  :root{
+    --navy:#081028; --navy-2:#0d1838; --red:#E02028; --red-dark:#b3121a;
+    --ink:#101828; --muted:#5b6b84; --line:#ffd9e4; --bg:#FFF0F5;
+    --surface:#ffffff; --surface-2:#fff7fa; --sec:#ffd9e4;
+    --ok-bg:#e7f6ec; --ok-tx:#146c2e; --warn-bg:#fdecec; --warn-tx:#b3121a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Source Serif 4",Georgia,serif;background:var(--bg);color:var(--ink)}
+  h1,h2,h3,.ui{font-family:"Libre Franklin",system-ui,sans-serif}
+  a{color:var(--red-dark)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+  /* ---------- topo ---------- */
+  .topo{background:var(--navy);color:#fff}
+  .topo-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .topo img{width:44px;height:44px;object-fit:contain}
+  .topo .marca{line-height:1.05}
+  .topo .marca b{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:1.06rem;letter-spacing:.01em;text-transform:uppercase}
+  .topo .marca span{display:block;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--sec);text-transform:uppercase}
+  .topo .voltar{margin-left:auto;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.86rem;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:9px 14px;border-radius:10px}
+  .topo .voltar:hover{background:rgba(255,255,255,.08)}
+
+  /* ---------- faixa título ---------- */
+  .faixa{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:30px 0 64px}
+  .faixa h1{margin:0;font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:900;letter-spacing:-.01em}
+  .faixa h1 em{font-style:normal;color:var(--red)}
+  .faixa p{margin:10px 0 0;font-size:1.05rem;color:var(--sec);max-width:640px;line-height:1.45}
+
+  /* ---------- busca ---------- */
+  .busca{background:var(--surface);border-radius:16px;box-shadow:0 12px 32px rgba(8,16,40,.16);padding:18px;margin-top:-40px;position:relative;z-index:3}
+  .busca-grid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:860px){.busca-grid{grid-template-columns:1.4fr 1fr 1fr auto;align-items:end}}
+  .campo label{display:block;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);margin:0 0 6px}
+  .campo input,.campo select{width:100%;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.95rem;padding:12px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  .campo input:focus,.campo select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+  .btn-buscar{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.98rem;background:var(--red);color:#fff;border:0;border-radius:10px;padding:13px 26px;cursor:pointer;white-space:nowrap}
+  .btn-buscar:hover{background:var(--red-dark)}
+
+  /* ---------- conteúdo ---------- */
+  .conteudo{display:grid;gap:22px;grid-template-columns:1fr;margin:26px 0 40px}
+  @media(min-width:980px){.conteudo{grid-template-columns:1fr 300px}}
+  .res-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 14px}
+  .res-head h2{margin:0;font-size:1.3rem;font-weight:900;color:var(--navy)}
+  .res-head .n{background:var(--red);color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:.85rem;border-radius:999px;padding:3px 11px}
+  .res-head .ordem{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.85rem;color:var(--muted)}
+  .res-head select{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.9rem;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:#fff}
+
+  .cards{display:grid;gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:56px 1fr;gap:14px}
+  @media(min-width:640px){.card{grid-template-columns:64px 1fr auto;align-items:start}}
+  .card .ini{width:56px;height:56px;border-radius:12px;background:var(--surface-2);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;font-size:1.15rem}
+  @media(min-width:640px){.card .ini{width:64px;height:64px}}
+  .card h3{margin:0 0 2px;font-size:1.08rem;font-weight:800;color:var(--navy);line-height:1.25}
+  .card .emp{font-size:.95rem;color:var(--muted);margin:0 0 8px}
+  .card .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.86rem;color:var(--ink)}
+  .card .meta .cid{font-weight:700}
+  .card .prazo b{font-weight:800}
+  .badge{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.76rem;border-radius:999px;padding:3px 10px;background:var(--ok-bg);color:var(--ok-tx)}
+  .badge.urgente{background:var(--warn-bg);color:var(--warn-tx)}
+  .badge.sem-prazo{background:var(--surface-2);color:var(--muted)}
+  .card .sal{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.92rem;margin-top:6px}
+  .card .sal small{display:block;font-weight:600;color:var(--muted);font-size:.74rem}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.74rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--navy);background:#fff}
+  .tag.pcd{border-color:#ffd9e4;background:#FFF0F5;color:#b3121a}
+  .card .jornada{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.82rem;color:var(--muted);margin-top:8px}
+  .card .fonte{font-size:.78rem;color:var(--muted);margin-top:10px}
+  .btn-detalhes{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.9rem;color:var(--red-dark);background:#fff;border:1.5px solid #f0b9bc;border-radius:10px;padding:10px 16px;cursor:pointer;white-space:nowrap}
+  .btn-detalhes:hover{background:#fdf1f1}
+  .card .acao{grid-column:1/-1}
+  @media(min-width:640px){.card .acao{grid-column:auto}}
+  .vazio{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted);font-size:1rem}
+
+  /* ---------- lateral ---------- */
+  .lado{display:grid;gap:16px;align-content:start}
+  .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .box h3{margin:0 0 8px;font-size:1rem;font-weight:900;color:var(--navy)}
+  .box p,.box li{font-size:.92rem;line-height:1.5;color:var(--ink)}
+  .box ul{margin:6px 0 0;padding-left:18px}
+  .box .cat{display:flex;justify-content:space-between;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.88rem;padding:6px 0;border-bottom:1px solid var(--surface-2)}
+  .box .cat:last-child{border-bottom:0}
+  .box .cat b{color:var(--red-dark)}
+  .box.destaque{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .box.destaque h3{color:#fff}
+  .box.destaque p{color:var(--sec)}
+
+  /* ---------- detalhe (painel interno) ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(8,16,40,.62);display:none;align-items:flex-end;justify-content:center;z-index:50}
+  .overlay.aberto{display:flex}
+  .painel{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px}
+  @media(min-width:720px){.overlay{align-items:center}.painel{border-radius:18px}}
+  .painel .fec{float:right;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:900;background:var(--surface-2);border:0;border-radius:9px;padding:8px 12px;cursor:pointer}
+  .painel h2{margin:0 28px 2px 0;font-size:1.35rem;font-weight:900;color:var(--navy);line-height:1.25}
+  .painel .emp{color:var(--muted);margin:0 0 12px}
+  .painel h4{font-family:"Libre Franklin",system-ui,sans-serif;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--navy);margin:18px 0 6px}
+  .painel p,.painel li{line-height:1.55;font-size:.98rem}
+  .painel ul{margin:4px 0;padding-left:20px}
+  .painel .grade{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-family:"Libre Franklin",system-ui,sans-serif;font-size:.9rem}
+  .painel .grade b{color:var(--navy)}
+  .painel .cand{background:var(--surface-2);border-radius:12px;padding:14px 16px;margin-top:16px}
+  .painel .cand code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88rem}
+  .painel .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .btn-wa{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:800;font-size:.9rem;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+  .painel .fonte{font-size:.8rem;color:var(--muted);margin-top:16px;border-top:1px solid var(--surface-2);padding-top:10px}
+
+  footer{background:var(--navy);color:var(--sec);padding:26px 0 34px;margin-top:10px}
+  footer .f-in{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  footer img{width:36px;height:36px;object-fit:contain}
+  footer p{margin:6px 0 0;font-size:.86rem;line-height:1.5}
+  footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<!-- PREVIA-BANNER: remover quando o Giovani aprovar o quadro -->
+<div style="background:#E02028;color:#fff;font-family:'Libre Franklin',system-ui,sans-serif;font-weight:800;font-size:.9rem;text-align:center;padding:10px 14px;letter-spacing:.02em">PRÉVIA — Quadro de Vagas em conferência. Ainda não divulgado na página inicial do portal.</div>
+
+<header class="topo">
+  <div class="wrap topo-in">
+    <img src="assets/logo.png?v=20261223" alt="Observatório Online" />
+    <div class="marca"><b>Observatório Online</b><span>A Gazeta Diária</span></div>
+    <a class="voltar" href="index.html" data-track="vagas-voltar-portal">← Voltar ao portal</a>
+  </div>
+</header>
+
+<section class="faixa">
+  <div class="wrap">
+    <h1>Vagas de <em>Emprego</em></h1>
+    <p>Encontre oportunidades em Canaã dos Carajás, no Sudeste do Pará e nas capitais mapeadas pelo Observatório. Vagas reais, coletadas de fontes oficiais e atualizadas duas vezes ao dia.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="busca" id="formBusca" role="search" aria-label="Buscar vagas">
+    <div class="busca-grid">
+      <div class="campo">
+        <label for="qTxt">O que você procura?</label>
+        <input type="search" id="qTxt" placeholder="Ex.: atendente, motorista, auxiliar..." autocomplete="off" />
+      </div>
+      <div class="campo">
+        <label for="qCidade">Localização</label>
+        <select id="qCidade"><option value="">Todas as cidades</option></select>
+      </div>
+      <div class="campo">
+        <label for="qArea">Área</label>
+        <select id="qArea"><option value="">Todas as áreas</option></select>
+      </div>
+      <button class="btn-buscar" type="submit" data-track="vagas-buscar">Buscar vagas</button>
+    </div>
+  </form>
+
+  <div class="conteudo">
+    <main>
+      <div class="res-head">
+        <h2>Vagas encontradas</h2><span class="n" id="resN">–</span>
+        <div class="ordem">
+          <label for="qOrdem">Ordenar por:</label>
+          <select id="qOrdem">
+            <option value="recentes">Mais recentes</option>
+            <option value="prazo">Prazo mais próximo</option>
+          </select>
+        </div>
+      </div>
+      <div class="cards" id="cards" aria-live="polite">
+        <div class="vazio">Carregando as vagas...</div>
+      </div>
+    </main>
+
+    <aside class="lado">
+      <div class="box destaque">
+        <h3>Quadro oficial, sem sair do portal</h3>
+        <p>As vagas são coletadas do <b>SINE/Prefeitura</b> e dos <b>quadros oficiais das empresas</b>. A candidatura é sempre gratuita e feita no canal oficial da empresa — se alguém cobrar para “garantir” uma vaga, é golpe.</p>
+      </div>
+      <div class="box">
+        <h3>Categorias em destaque</h3>
+        <div id="cats"><p>Carregando...</p></div>
+      </div>
+      <div class="box">
+        <h3>Como funciona</h3>
+        <ul>
+          <li>Coleta nas fontes oficiais de manhã e à tarde;</li>
+          <li>Filtro pelas 18 cidades mapeadas do Observatório;</li>
+          <li>Vaga vencida sai do quadro automaticamente;</li>
+          <li>Salário só aparece quando a empresa divulga.</li>
+        </ul>
+        <p style="margin-top:10px">Atualizado em <b id="atualizadoEm">–</b>.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="detTitulo">
+  <div class="painel" id="painel"></div>
+</div>
+
+<footer>
+  <div class="wrap f-in">
+    <img src="assets/logo.png?v=20261223" alt="" />
+    <div>
+      <b class="ui" style="color:#fff">Observatório Online — A Gazeta Diária</b>
+      <p>Quadro de Vagas de Emprego: serviço de utilidade pública do portal. As vagas pertencem às empresas e órgãos anunciantes; o Observatório apenas organiza e divulga as informações públicas das fontes oficiais. <a href="index.html">Voltar para a página inicial</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var CIDADES_FALLBACK = ["Canaã dos Carajás","Parauapebas","Marabá","Curionópolis","Tucumã","Xinguara","Belém","Belo Horizonte","São Paulo","Rio de Janeiro","Teresina","São Luís","Palmas","Macapá","Salvador","Vitória","Brasília","Manaus"];
+  var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  var vagas = [], cidades = CIDADES_FALLBACK.slice();
+
+  var $ = function(id){ return document.getElementById(id); };
+  var cardsEl = $("cards"), resN = $("resN");
+
+  function hojeBelem(){
+    try{
+      var s = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+      var p = s.split("-"); return new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
+    }catch(e){
+      var d = new Date(); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    }
+  }
+  function parseData(iso){
+    if(!iso) return null;
+    var p = iso.split("-"); return new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
+  }
+  function diasRestantes(v){
+    var f = parseData(v.prazo); if(!f) return null;
+    return Math.round((f - hojeBelem()) / 86400000);
+  }
+  function fmtData(iso){
+    var d = parseData(iso); if(!d) return "";
+    return d.getUTCDate() + " de " + MESES[d.getUTCMonth()] + " de " + d.getUTCFullYear();
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function iniciais(nome){
+    var partes = String(nome||"").replace(/[^A-Za-zÀ-ÿ ]/g,"").split(/\s+/).filter(Boolean);
+    if(!partes.length) return "•";
+    if(partes.length === 1) return partes[0].slice(0,2).toUpperCase();
+    return (partes[0][0] + partes[partes.length-1][0]).toUpperCase();
+  }
+  function dominio(url){
+    try{ return new URL(url).hostname.replace(/^www\./,""); }catch(e){ return ""; }
+  }
+
+  function badgePrazo(v){
+    var d = diasRestantes(v);
+    if(d === null) return '<span class="badge sem-prazo">Prazo não informado</span>';
+    if(d === 0) return '<span class="badge urgente">Encerra hoje</span>';
+    if(d === 1) return '<span class="badge urgente">Falta 1 dia</span>';
+    if(d <= 7) return '<span class="badge urgente">Faltam ' + d + ' dias</span>';
+    return '<span class="badge">Faltam ' + d + ' dias</span>';
+  }
+
+  function cardHTML(v){
+    var h = '<article class="card">';
+    h += '<div class="ini" aria-hidden="true">' + esc(iniciais(v.empresa)) + '</div>';
+    h += '<div><h3>' + esc(v.cargo) + '</h3><p class="emp">' + esc(v.empresa) + '</p>';
+    h += '<div class="meta"><span class="cid">📍 ' + esc(v.cidade) + (v.uf ? ' — ' + esc(v.uf) : '') + '</span>';
+    if(v.prazo) h += '<span class="prazo">📅 até <b>' + esc(fmtData(v.prazo)) + '</b></span>';
+    h += badgePrazo(v) + '</div>';
+    h += '<div class="sal">' + (v.salario ? esc(v.salario) : 'Não informado') + (v.salario ? '' : '<small>salário</small>') + '</div>';
+    h += '<div class="tags">';
+    if(v.regime) h += '<span class="tag">' + esc(v.regime) + '</span>';
+    if(v.modalidade) h += '<span class="tag">' + esc(v.modalidade) + '</span>';
+    if(v.area) h += '<span class="tag">' + esc(v.area) + '</span>';
+    if(v.pcd) h += '<span class="tag pcd">♿ Também para PCD</span>';
+    h += '</div>';
+    if(v.jornada) h += '<div class="jornada">🕒 ' + esc(v.jornada) + '</div>';
+    h += '<div class="fonte">Fonte: ' + esc(v.fonte_nome) + '</div>';
+    h += '</div>';
+    h += '<div class="acao"><button class="btn-detalhes" type="button" data-detalhe="' + esc(v.id) + '" data-track="vagas-ver-detalhes">Ver detalhes →</button></div>';
+    h += '</article>';
+    return h;
+  }
+
+  function filtrar(){
+    var q = $("qTxt").value.trim().toLowerCase();
+    var cid = $("qCidade").value, area = $("qArea").value, ordem = $("qOrdem").value;
+    var lista = vagas.filter(function(v){
+      var d = diasRestantes(v);
+      if(d !== null && d < 0) return false; /* vencida: fora do quadro */
+      if(cid && v.cidade !== cid) return false;
+      if(area && v.area !== area) return false;
+      if(q){
+        var alvo = (v.cargo + " " + v.empresa + " " + v.cidade + " " + (v.area||"")).toLowerCase();
+        if(alvo.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    lista.sort(function(a,b){
+      if(ordem === "prazo"){
+        var da = diasRestantes(a), db = diasRestantes(b);
+        if(da === null && db === null) return 0;
+        if(da === null) return 1; if(db === null) return -1;
+        return da - db;
+      }
+      var pa = a.publicada_em || "", pb = b.publicada_em || "";
+      return pb < pa ? -1 : (pb > pa ? 1 : 0);
+    });
+    return lista;
+  }
+
+  function render(){
+    var lista = filtrar();
+    resN.textContent = lista.length;
+    if(!lista.length){
+      cardsEl.innerHTML = '<div class="vazio">Nenhuma vaga encontrada com esses critérios agora. O quadro é atualizado de manhã e à tarde — volte em algumas horas.</div>';
+      return;
+    }
+    cardsEl.innerHTML = lista.map(cardHTML).join("");
+    Array.prototype.forEach.call(cardsEl.querySelectorAll("[data-detalhe]"), function(btn){
+      btn.addEventListener("click", function(){ abrirDetalhe(btn.getAttribute("data-detalhe")); });
+    });
+  }
+
+  function renderCats(){
+    var cont = {};
+    vagas.forEach(function(v){
+      var d = diasRestantes(v);
+      if(d !== null && d < 0) return;
+      if(v.area) cont[v.area] = (cont[v.area]||0) + 1;
+    });
+    var itens = Object.keys(cont).sort(function(a,b){ return cont[b]-cont[a]; });
+    $("cats").innerHTML = itens.length
+      ? itens.map(function(a){ return '<div class="cat"><span>' + esc(a) + '</span><b>' + cont[a] + '</b></div>'; }).join("")
+      : "<p>Sem vagas no momento.</p>";
+  }
+
+  function abrirDetalhe(id){
+    var v = null;
+    vagas.forEach(function(x){ if(x.id === id) v = x; });
+    if(!v) return;
+    var d = diasRestantes(v);
+    var h = '<button class="fec" type="button" id="detFechar">Fechar ✕</button>';
+    h += '<h2 id="detTitulo">' + esc(v.cargo) + '</h2>';
+    h += '<p class="emp">' + esc(v.empresa) + ' · ' + esc(v.cidade) + (v.uf ? ' — ' + esc(v.uf) : '') + '</p>';
+    h += '<div class="grade">';
+    h += '<div><b>Prazo:</b> ' + (v.prazo ? 'até ' + esc(fmtData(v.prazo)) + (d !== null ? ' (' + (d === 0 ? 'encerra hoje' : d === 1 ? 'falta 1 dia' : 'faltam ' + d + ' dias') + ')' : '') : 'não informado pela empresa') + '</div>';
+    h += '<div><b>Salário:</b> ' + (v.salario ? esc(v.salario) : 'Não informado') + '</div>';
+    if(v.regime) h += '<div><b>Regime:</b> ' + esc(v.regime) + '</div>';
+    if(v.modalidade) h += '<div><b>Modalidade:</b> ' + esc(v.modalidade) + '</div>';
+    if(v.area) h += '<div><b>Área:</b> ' + esc(v.area) + '</div>';
+    if(v.jornada) h += '<div><b>Jornada:</b> ' + esc(v.jornada) + '</div>';
+    if(v.quantidade) h += '<div><b>Vagas:</b> ' + v.quantidade + '</div>';
+    if(v.pcd) h += '<div><b>PCD:</b> vaga também aberta a pessoas com deficiência</div>';
+    if(v.publicada_em) h += '<div><b>Publicada em:</b> ' + esc(fmtData(v.publicada_em)) + '</div>';
+    h += '</div>';
+    if(v.resumo) h += '<h4>Sobre a vaga</h4><p>' + esc(v.resumo) + '</p>';
+    if(v.requisitos && v.requisitos.length){
+      h += '<h4>Requisitos</h4><ul>' + v.requisitos.map(function(r){ return '<li>' + esc(r) + '</li>'; }).join("") + '</ul>';
+    }
+    if(v.beneficios) h += '<h4>Benefícios informados</h4><p>' + esc(v.beneficios) + '</p>';
+    h += '<div class="cand"><h4 style="margin-top:0">Como se candidatar</h4>'
+       + '<p>A candidatura é <b>gratuita</b> e feita no canal oficial da empresa: <code>' + esc(dominio(v.fonte_url)) + '</code>. '
+       + 'Entre no quadro oficial de vagas da ' + esc(v.empresa) + ', procure por “' + esc(v.cargo) + '” em ' + esc(v.cidade)
+       + ' e cadastre o seu currículo. Guarde o prazo' + (v.prazo ? ' — inscrições até <b>' + esc(fmtData(v.prazo)) + '</b>' : '') + '. '
+       + 'Nunca pague nada para participar de processo seletivo.</p></div>';
+    var texto = encodeURIComponent('Vaga de emprego: ' + v.cargo + ' — ' + v.empresa + ' (' + v.cidade + '). Veja no Quadro de Vagas do Observatório Online: https://agazetadiaria.com.br/vagas.html');
+    h += '<div class="acoes"><a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + texto + '" data-track="vagas-compartilhar">Compartilhar no WhatsApp</a></div>';
+    h += '<p class="fonte">Fonte: ' + esc(v.fonte_nome) + ' · Conferida pelo Observatório em ' + esc(fmtData(v.coletada_em)) + '. Informações públicas reproduzidas da fonte oficial; em caso de divergência, vale o anúncio oficial da empresa.</p>';
+    $("painel").innerHTML = h;
+    $("overlay").classList.add("aberto");
+    $("detFechar").addEventListener("click", fecharDetalhe);
+    document.body.style.overflow = "hidden";
+  }
+  function fecharDetalhe(){
+    $("overlay").classList.remove("aberto");
+    document.body.style.overflow = "";
+  }
+  $("overlay").addEventListener("click", function(e){ if(e.target === $("overlay")) fecharDetalhe(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") fecharDetalhe(); });
+
+  function popularFiltros(){
+    var selC = $("qCidade");
+    cidades.forEach(function(c){
+      var o = document.createElement("option"); o.value = c; o.textContent = c; selC.appendChild(o);
+    });
+    var areas = {};
+    vagas.forEach(function(v){ if(v.area) areas[v.area] = true; });
+    var selA = $("qArea");
+    Object.keys(areas).sort().forEach(function(a){
+      var o = document.createElement("option"); o.value = a; o.textContent = a; selA.appendChild(o);
+    });
+  }
+
+  ["qTxt","qCidade","qArea","qOrdem"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  $("formBusca").addEventListener("submit", function(e){ e.preventDefault(); render(); });
+
+  fetch("assets/vagas.json", {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(dados){
+      vagas = Array.isArray(dados.vagas) ? dados.vagas : [];
+      if(Array.isArray(dados.cidades_escopo) && dados.cidades_escopo.length) cidades = dados.cidades_escopo;
+      if(dados.atualizado_em){
+        var dt = new Date(dados.atualizado_em);
+        if(!isNaN(dt)) $("atualizadoEm").textContent = dt.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+      }
+      popularFiltros(); renderCats(); render();
+    })
+    .catch(function(){
+      cardsEl.innerHTML = '<div class="vazio">Não foi possível carregar o quadro agora. Tente recarregar a página em alguns instantes.</div>';
+      $("resN").textContent = "0";
+    });
+})();
+</script>
+</body>
+</html>

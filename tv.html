@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W929JMZ42X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W929JMZ42X');
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zynbm516qc");
+</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TV ao vivo · A Gazeta Diária</title>
+    <meta name="description" content="TV ao vivo da A Gazeta Diária — Observatório Online: role o menu de canais, ache o que interessa e assista dentro do portal, sem sair da página." />
+    <style>
+      :root{ --navy:#081028; --navy2:#0d1738; --red:#E02028; --white:#ffffff; --muted:#aeb8d8; }
+      *{ box-sizing:border-box; }
+      body{ margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--navy); color:var(--white); }
+      a{ color:inherit; }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 16px; }
+      header.mast{ background:var(--navy); border-bottom:3px solid var(--red); }
+      .mast-in{ display:flex; align-items:center; gap:14px; padding:14px 0; }
+      .mast-in img{ width:54px; height:54px; object-fit:contain; }
+      .brand-name{ font-size:1.45rem; font-weight:800; letter-spacing:.2px; line-height:1.05; }
+      .brand-name span{ color:var(--red); }
+      .brand-sub{ display:block; font-size:.82rem; color:var(--muted); margin-top:3px; }
+      .voltar{ margin-left:auto; font-size:.9rem; text-decoration:none; border:1px solid var(--muted); border-radius:999px; padding:8px 14px; white-space:nowrap; }
+      .voltar:hover{ border-color:var(--white); }
+      .titulo{ padding:26px 0 6px; }
+      .titulo h1{ margin:0; font-size:1.9rem; }
+      .titulo h1 em{ color:var(--red); font-style:normal; }
+      .intro{ color:var(--muted); font-size:1.02rem; line-height:1.55; margin:8px 0 20px; max-width:640px; }
+      /* Palco do player: nasce fechado; abre no clique do cartao */
+      #palco{ display:none; background:var(--navy2); border:1px solid #22305e; border-radius:14px; overflow:hidden; margin:0 0 26px; }
+      #palco.aberto{ display:block; }
+      .palco-topo{ display:flex; align-items:center; gap:10px; padding:12px 16px; }
+      .palco-topo .nome{ font-weight:700; font-size:1.05rem; }
+      .palco-topo .fechar{ margin-left:auto; background:transparent; color:var(--white); border:1px solid var(--muted); border-radius:999px; padding:6px 14px; cursor:pointer; font-size:.9rem; }
+      .palco-desc{ padding:0 16px 12px; color:var(--muted); font-size:.92rem; line-height:1.5; }
+      .video-wrap{ position:relative; width:100%; aspect-ratio:16/9; background:#000; }
+      .video-wrap iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+      #offline{ display:none; position:absolute; inset:0; background:var(--navy); text-align:center; padding:24px; }
+      #offline img{ width:110px; margin-top:6%; }
+      #offline p{ font-size:1.05rem; margin-top:14px; }
+      /* Menu rolavel de canais */
+      .grupo{ font-size:1.05rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:26px 0 10px; border-left:4px solid var(--red); padding-left:10px; }
+      .canal{ display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:var(--navy2); border:1px solid #22305e; border-radius:12px; padding:12px 14px; margin:0 0 10px; cursor:pointer; color:var(--white); }
+      .canal:hover,.canal:focus-visible{ border-color:var(--red); outline:none; }
+      .canal img{ width:76px; height:52px; object-fit:cover; border-radius:8px; background:#fff; flex:none; }
+      .canal .info{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+      .canal .nome{ font-weight:700; font-size:1.02rem; }
+      .canal .desc{ color:var(--muted); font-size:.88rem; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+      .badge-live{ margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:6px; background:var(--red); color:#fff; font-weight:800; font-size:.72rem; letter-spacing:.06em; border-radius:999px; padding:5px 10px; }
+      .badge-live .dot{ width:8px; height:8px; border-radius:50%; background:#fff; }
+      .assistir{ margin-left:auto; flex:none; color:var(--muted); font-size:.85rem; border:1px solid #33427a; border-radius:999px; padding:5px 12px; }
+      footer{ border-top:3px solid var(--red); margin-top:36px; padding:22px 0 30px; color:var(--muted); font-size:.9rem; line-height:1.6; }
+      footer .bordao{ color:var(--white); font-weight:700; }
+      @media (max-width:560px){ .brand-name{ font-size:1.2rem; } .canal img{ width:60px; height:44px; } .titulo h1{ font-size:1.55rem; } }
+    </style>
+  
+<style>
+/* ===== PELE DO BRAÇO RJ (Região dos Lagos) — paleta Laura: fundo rosa-bebê #FFF0F5, marinho e vermelho da casa. Só a pele muda; estrutura e scripts são os do portal principal. ===== */
+body{background:#FFF0F5;color:#1c2438}
+#palco{background:#ffffff;border-color:#ffd9e4}
+.palco-topo .fechar{color:#081028;border-color:#FF5C8A}
+.palco-desc,.intro,.grupo,.canal .desc,.assistir{color:#5c6577}
+.canal{background:#ffffff;border-color:#ffd9e4;color:#1c2438}
+.assistir{border-color:#ffd9e4}
+footer{color:#5c6577}
+footer .bordao{color:#081028}
+</style>
+</head>
+  <body>
+    <header class="mast">
+      <div class="wrap mast-in">
+        <img src="assets/logo.png?v=20261223" alt="Logo oficial da A Gazeta Diária — Observatório Online" />
+        <span>
+          <span class="brand-name">A Gazeta <span>Diária</span></span>
+          <span class="brand-sub">Observatório Online · Canaã dos Carajás — PA</span>
+        </span>
+        <a class="voltar" href="index.html">← Voltar ao portal</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="titulo"><h1>TV ao vivo <em>• Streaming</em></h1></div>
+      <p class="intro">Role a tela e descubra os canais, do mesmo jeito que você rola as notícias. Achou um interessante? Toque no cartão: o canal abre e toca aqui dentro, sem sair do portal.</p>
+
+      <section id="palco" aria-label="Player do canal escolhido">
+        <div class="palco-topo">
+          <span class="nome" id="palcoNome"></span>
+          <span class="badge-live" id="palcoBadge" style="display:none"><span class="dot"></span>AO VIVO</span>
+          <button type="button" class="fechar" id="palcoFechar">Fechar ✕</button>
+        </div>
+        <div class="video-wrap">
+          <div id="playerHost"></div>
+          <div id="offline">
+            <img src="assets/logo.png?v=20261223" alt="Logo oficial da A Gazeta Diária — Observatório Online" />
+            <p>Esse canal não está ao vivo agora.</p>
+          </div>
+        </div>
+        <p class="palco-desc" id="palcoDesc"></p>
+      </section>
+
+      <nav aria-label="Menu de canais de TV ao vivo">
+        <h2 class="grupo">Janela da casa</h2>
+        <button type="button" class="canal" data-channel="UC9HfoVVq3gYAP2NBO56rFnA" data-name="Observatório Ao Vivo" data-desc="O podcast e as transmissões ao vivo do Observatório Online, direto do nosso canal no YouTube — o mesmo formato de live pelas redes sociais que você acompanha nos canais de notícias. Quando estivermos no ar, a transmissão toca aqui; fora do ar, esta é a nossa janela de programação." data-live="" aria-label="Assistir Observatório Ao Vivo ao vivo dentro do portal">
+          <img src="assets/logo.png?v=20261223" alt="Logomarca de Observatório Ao Vivo" loading="lazy" />
+          <span class="info">
+            <span class="nome">Observatório Ao Vivo</span>
+            <span class="desc">O podcast e as transmissões ao vivo do Observatório Online, direto do nosso canal no YouTube — o mesmo formato de live pelas redes sociais que você acompanha nos canais de notícias. Quando estivermos no ar, a transmissão toca aqui; fora do ar, esta é a nossa janela de programação.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <h2 class="grupo">Jornalismo 24h</h2>
+        <button type="button" class="canal" data-channel="UCuiLR4p6wQ3xLEm15pEn1Xw" data-name="Record News" data-desc="Notícias 24 horas da Record News, no player oficial do canal no YouTube." data-live="MS0W7Adq5KQ" aria-label="Assistir Record News ao vivo dentro do portal">
+          <img src="assets/tv-record-news.jpg?v=20261223" alt="Logomarca de Record News" loading="lazy" />
+          <span class="info">
+            <span class="nome">Record News</span>
+            <span class="desc">Notícias 24 horas da Record News, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCvdwhh_fDyWccR42-rReZLw" data-name="CNN Brasil" data-desc="A programação ao vivo da CNN Brasil, no player oficial do canal no YouTube." data-live="ozCnKM0KGBo" aria-label="Assistir CNN Brasil ao vivo dentro do portal">
+          <img src="assets/tv-cnn-brasil.jpg?v=20261223" alt="Logomarca de CNN Brasil" loading="lazy" />
+          <span class="info">
+            <span class="nome">CNN Brasil</span>
+            <span class="desc">A programação ao vivo da CNN Brasil, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCP391YRAjSOdM_bwievgaZA" data-name="Jovem Pan News" data-desc="Notícias e debates da Jovem Pan News ao vivo, no player oficial do canal no YouTube." data-live="nFApZM4scB4" aria-label="Assistir Jovem Pan News ao vivo dentro do portal">
+          <img src="assets/tv-jovem-pan-news.jpg?v=20261223" alt="Logomarca de Jovem Pan News" loading="lazy" />
+          <span class="info">
+            <span class="nome">Jovem Pan News</span>
+            <span class="desc">Notícias e debates da Jovem Pan News ao vivo, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <button type="button" class="canal" data-channel="UC376n347Ob5Lwzq2WGzF1AA" data-name="SBT News" data-desc="O jornalismo do SBT News ao vivo, no player oficial do canal no YouTube." data-live="5x9MpDp2nQI" aria-label="Assistir SBT News ao vivo dentro do portal">
+          <img src="assets/tv-sbt-news.jpg?v=20261223" alt="Logomarca de SBT News" loading="lazy" />
+          <span class="info">
+            <span class="nome">SBT News</span>
+            <span class="desc">O jornalismo do SBT News ao vivo, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCoa-D_VfMkFrCYodrOC9-mA" data-name="Band Jornalismo" data-desc="O jornalismo da Band ao vivo, no player oficial do canal Band Jornalismo no YouTube — é neste canal oficial que a Band publica também a programação da BandNews TV." data-live="" aria-label="Assistir Band Jornalismo ao vivo dentro do portal">
+          <img src="assets/tv-band-jornalismo.jpg?v=20261223" alt="Logomarca de Band Jornalismo" loading="lazy" />
+          <span class="info">
+            <span class="nome">Band Jornalismo</span>
+            <span class="desc">O jornalismo da Band ao vivo, no player oficial do canal Band Jornalismo no YouTube — é neste canal oficial que a Band publica também a programação da BandNews TV.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <h2 class="grupo">TV aberta</h2>
+        <button type="button" class="canal" data-channel="UCgHFaBJ_OL6q7gwk88UUxVg" data-name="RECORD" data-desc="A programação da RECORD no canal oficial da emissora no YouTube." data-live="" aria-label="Assistir RECORD ao vivo dentro do portal">
+          <img src="assets/tv-record.jpg?v=20261223" alt="Logomarca de RECORD" loading="lazy" />
+          <span class="info">
+            <span class="nome">RECORD</span>
+            <span class="desc">A programação da RECORD no canal oficial da emissora no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCd7VVhgnd2eCv9JEghvR_1w" data-name="RedeTV!" data-desc="A programação da RedeTV! no canal oficial da emissora no YouTube." data-live="" aria-label="Assistir RedeTV! ao vivo dentro do portal">
+          <img src="assets/tv-redetv.jpg?v=20261223" alt="Logomarca de RedeTV!" loading="lazy" />
+          <span class="info">
+            <span class="nome">RedeTV!</span>
+            <span class="desc">A programação da RedeTV! no canal oficial da emissora no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCjOJvvYe6tyEHY21OD33h8A" data-name="TV Cultura" data-desc="A programação da TV Cultura ao vivo, no player oficial do canal no YouTube." data-live="" aria-label="Assistir TV Cultura ao vivo dentro do portal">
+          <img src="assets/tv-cultura.jpg?v=20261223" alt="Logomarca de TV Cultura" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Cultura</span>
+            <span class="desc">A programação da TV Cultura ao vivo, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCwQ6N3gJGWFG8bXgaxkedIw" data-name="TV Gazeta" data-desc="A programação da TV Gazeta no canal oficial da emissora no YouTube." data-live="" aria-label="Assistir TV Gazeta ao vivo dentro do portal">
+          <img src="assets/tv-gazeta.jpg?v=20261223" alt="Logomarca de TV Gazeta" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Gazeta</span>
+            <span class="desc">A programação da TV Gazeta no canal oficial da emissora no YouTube.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCSv9d0kQegylHWpP83jWSQg" data-name="TV Brasil" data-desc="A TV pública nacional: programação da TV Brasil (EBC) ao vivo, no player oficial do canal no YouTube." data-live="" aria-label="Assistir TV Brasil ao vivo dentro do portal">
+          <img src="assets/tv-brasil.jpg?v=20261223" alt="Logomarca de TV Brasil" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Brasil</span>
+            <span class="desc">A TV pública nacional: programação da TV Brasil (EBC) ao vivo, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCDqQY7P_5eVPR1JctquwpPQ" data-name="TV Brasil Internacional" data-desc="O canal da EBC para os brasileiros no exterior: a programação da TV Brasil Internacional ao vivo, no player oficial do canal no YouTube." data-live="6NocD2RQQOw" aria-label="Assistir TV Brasil Internacional ao vivo dentro do portal">
+          <img src="assets/tv-brasil-internacional.jpg?v=20261223" alt="Logomarca de TV Brasil Internacional" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Brasil Internacional</span>
+            <span class="desc">O canal da EBC para os brasileiros no exterior: a programação da TV Brasil Internacional ao vivo, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <h2 class="grupo">Canais públicos · Política</h2>
+        <button type="button" class="canal" data-channel="UCjaWLFTNqLkq3ZY2BJ4NYRg" data-name="Canal Gov" data-desc="O Canal Gov (EBC) ao vivo: atos e notícias do Governo do Brasil, no player oficial do canal no YouTube." data-live="N_mB1gg8uGY" aria-label="Assistir Canal Gov ao vivo dentro do portal">
+          <img src="assets/tv-canal-gov.jpg?v=20261223" alt="Logomarca de Canal Gov" loading="lazy" />
+          <span class="info">
+            <span class="nome">Canal Gov</span>
+            <span class="desc">O Canal Gov (EBC) ao vivo: atos e notícias do Governo do Brasil, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCLgti7NuK0RuW9wty-fxPjQ" data-name="TV Senado" data-desc="Sessões e comissões do Senado Federal ao vivo, no player oficial da TV Senado no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal." data-live="" aria-label="Assistir TV Senado ao vivo dentro do portal">
+          <img src="assets/tv-senado.jpg?v=20261223" alt="Logomarca de TV Senado" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Senado</span>
+            <span class="desc">Sessões e comissões do Senado Federal ao vivo, no player oficial da TV Senado no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UC-ZkSRh-7UEuwXJQ9UMCFJA" data-name="TV Câmara" data-desc="Plenário e comissões da Câmara dos Deputados ao vivo, no player oficial do canal da Câmara no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal." data-live="" aria-label="Assistir TV Câmara ao vivo dentro do portal">
+          <img src="assets/tv-camara.jpg?v=20261223" alt="Logomarca de TV Câmara" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Câmara</span>
+            <span class="desc">Plenário e comissões da Câmara dos Deputados ao vivo, no player oficial do canal da Câmara no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UC0qlZ5jxxueKNzUERcrllNw" data-name="TV Justiça" data-desc="Julgamentos e programas do Judiciário na Rádio e TV Justiça, no player oficial do canal no YouTube." data-live="aVnJsjJx1co" aria-label="Assistir TV Justiça ao vivo dentro do portal">
+          <img src="assets/tv-justica.jpg?v=20261223" alt="Logomarca de TV Justiça" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Justiça</span>
+            <span class="desc">Julgamentos e programas do Judiciário na Rádio e TV Justiça, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCw94nxVxkrk7Q4-ce4zRtDA" data-name="TV Alepa" data-desc="Sessões e a programação da TV Alepa, da Assembleia Legislativa do Pará, ao vivo no player oficial do canal no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal." data-live="cXlxyjDzhps" aria-label="Assistir TV Alepa ao vivo dentro do portal">
+          <img src="assets/tv-alepa.jpg?v=20261223" alt="Logomarca de TV Alepa" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Alepa</span>
+            <span class="desc">Sessões e a programação da TV Alepa, da Assembleia Legislativa do Pará, ao vivo no player oficial do canal no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCtNTVftCkwQWQCZImaYFUjw" data-name="Câmara de Canaã" data-desc="As sessões da Câmara Municipal de Canaã dos Carajás ao vivo, no player oficial do canal da Câmara no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal." data-live="" aria-label="Assistir Câmara de Canaã ao vivo dentro do portal">
+          <img src="assets/tv-camara-canaa.jpg?v=20261223" alt="Logomarca de Câmara de Canaã" loading="lazy" />
+          <span class="info">
+            <span class="nome">Câmara de Canaã</span>
+            <span class="desc">As sessões da Câmara Municipal de Canaã dos Carajás ao vivo, no player oficial do canal da Câmara no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <h2 class="grupo">Agro</h2>
+        <button type="button" class="canal" data-channel="UCcmbSgSpK0dQhw3IBaBGo-g" data-name="Canal Rural" data-desc="O maior canal do agro brasileiro: mercado, pecuária, agricultura e clima, com transmissões ao vivo nos horários da programação, no player oficial do canal no YouTube." data-live="" aria-label="Assistir Canal Rural ao vivo dentro do portal">
+          <img src="assets/tv-canal-rural.jpg?v=20261223" alt="Logomarca de Canal Rural" loading="lazy" />
+          <span class="info">
+            <span class="nome">Canal Rural</span>
+            <span class="desc">O maior canal do agro brasileiro: mercado, pecuária, agricultura e clima, com transmissões ao vivo nos horários da programação, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCgxHcOl2hA1It6QOfOLyJLA" data-name="AgroMais" data-desc="O canal de agro do Grupo Bandeirantes: notícias, mercado e tecnologia do campo, com transmissões ao vivo nos horários da programação." data-live="" aria-label="Assistir AgroMais ao vivo dentro do portal">
+          <img src="assets/tv-agromais.jpg?v=20261223" alt="Logomarca de AgroMais" loading="lazy" />
+          <span class="info">
+            <span class="nome">AgroMais</span>
+            <span class="desc">O canal de agro do Grupo Bandeirantes: notícias, mercado e tecnologia do campo, com transmissões ao vivo nos horários da programação.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCg7OGZm5onXJ-RDeGW6c7YQ" data-name="Terra Viva" data-desc="O Canal Terraviva, da Band: leilões, pecuária e o mercado do agro, com programação ao vivo no player oficial do canal no YouTube." data-live="cUfheJVVzo0" aria-label="Assistir Terra Viva ao vivo dentro do portal">
+          <img src="assets/tv-terra-viva.jpg?v=20261223" alt="Logomarca de Terra Viva" loading="lazy" />
+          <span class="info">
+            <span class="nome">Terra Viva</span>
+            <span class="desc">O Canal Terraviva, da Band: leilões, pecuária e o mercado do agro, com programação ao vivo no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCumKvcgpO2MCQ45pi-fXf_g" data-name="Canal do Boi · SBA" data-desc="Leilões de gado ao vivo e a programação do SBA (Sistema Brasileiro do Agronegócio), no canal oficial Canal do Boi no YouTube." data-live="" aria-label="Assistir Canal do Boi · SBA ao vivo dentro do portal">
+          <img src="assets/tv-canal-do-boi.jpg?v=20261223" alt="Logomarca de Canal do Boi · SBA" loading="lazy" />
+          <span class="info">
+            <span class="nome">Canal do Boi · SBA</span>
+            <span class="desc">Leilões de gado ao vivo e a programação do SBA (Sistema Brasileiro do Agronegócio), no canal oficial Canal do Boi no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCyHK5OwqtBksa0ItQRG1uVA" data-name="Notícias Agrícolas" data-desc="Cotações, mercado e notícias do agro, com transmissões ao vivo nos horários de pregão e da programação, no player oficial do canal no YouTube." data-live="" aria-label="Assistir Notícias Agrícolas ao vivo dentro do portal">
+          <img src="assets/tv-noticias-agricolas.jpg?v=20261223" alt="Logomarca de Notícias Agrícolas" loading="lazy" />
+          <span class="info">
+            <span class="nome">Notícias Agrícolas</span>
+            <span class="desc">Cotações, mercado e notícias do agro, com transmissões ao vivo nos horários de pregão e da programação, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <h2 class="grupo">Religiosos</h2>
+        <button type="button" class="canal" data-channel="UC6V9mqiVuzd-v3ozUfCtZFA" data-name="TV Canção Nova" data-desc="A TV Canção Nova ao vivo: missas, programas e eventos da comunidade católica, no player oficial do canal no YouTube." data-live="" aria-label="Assistir TV Canção Nova ao vivo dentro do portal">
+          <img src="assets/tv-cancao-nova.jpg?v=20261223" alt="Logomarca de TV Canção Nova" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Canção Nova</span>
+            <span class="desc">A TV Canção Nova ao vivo: missas, programas e eventos da comunidade católica, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UC7MUmXqD_kEChxYFME0bdtg" data-name="Rede Vida" data-desc="A REDE VIDA ao vivo: programação católica, missas e programas para a família, no player oficial do canal no YouTube." data-live="pKa1cybPt2c" aria-label="Assistir Rede Vida ao vivo dentro do portal">
+          <img src="assets/tv-rede-vida.jpg?v=20261223" alt="Logomarca de Rede Vida" loading="lazy" />
+          <span class="info">
+            <span class="nome">Rede Vida</span>
+            <span class="desc">A REDE VIDA ao vivo: programação católica, missas e programas para a família, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCfYrK5JU5EznsnK3wQE7iIg" data-name="TV Aparecida" data-desc="A TV Aparecida ao vivo: missas, novenas e a programação do Santuário Nacional, no player oficial do canal no YouTube." data-live="4CAmwaFJo6k" aria-label="Assistir TV Aparecida ao vivo dentro do portal">
+          <img src="assets/tv-aparecida.jpg?v=20261223" alt="Logomarca de TV Aparecida" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Aparecida</span>
+            <span class="desc">A TV Aparecida ao vivo: missas, novenas e a programação do Santuário Nacional, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCTmPSGit7YcUlq9Z6Xprwiw" data-name="TV Evangelizar" data-desc="A TV Evangelizar ao vivo: missas, programas e eventos da Obra Evangelizar É Preciso, no player oficial do canal no YouTube." data-live="" aria-label="Assistir TV Evangelizar ao vivo dentro do portal">
+          <img src="assets/tv-evangelizar.jpg?v=20261223" alt="Logomarca de TV Evangelizar" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Evangelizar</span>
+            <span class="desc">A TV Evangelizar ao vivo: missas, programas e eventos da Obra Evangelizar É Preciso, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCKdKqdPhuSzEmiYiM1bQ89w" data-name="RIT TV" data-desc="A RIT TV ao vivo: a programação da Rede Internacional de Televisão, da Igreja Internacional da Graça de Deus, no player oficial do canal no YouTube." data-live="" aria-label="Assistir RIT TV ao vivo dentro do portal">
+          <img src="assets/tv-rit.jpg?v=20261223" alt="Logomarca de RIT TV" loading="lazy" />
+          <span class="info">
+            <span class="nome">RIT TV</span>
+            <span class="desc">A RIT TV ao vivo: a programação da Rede Internacional de Televisão, da Igreja Internacional da Graça de Deus, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCFbCGwTBgfVIH57zepBJekg" data-name="TV Novo Tempo" data-desc="A TV Novo Tempo ao vivo: programação adventista de saúde, família e fé, no player oficial do canal no YouTube." data-live="" aria-label="Assistir TV Novo Tempo ao vivo dentro do portal">
+          <img src="assets/tv-novo-tempo.jpg?v=20261223" alt="Logomarca de TV Novo Tempo" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Novo Tempo</span>
+            <span class="desc">A TV Novo Tempo ao vivo: programação adventista de saúde, família e fé, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCGm27Ndv8a-0yUJFVpRwkDQ" data-name="Rede Século 21" data-desc="A Rede Século 21 ao vivo: programação católica, missas e programas de fé, no player oficial do canal no YouTube." data-live="" aria-label="Assistir Rede Século 21 ao vivo dentro do portal">
+          <img src="assets/tv-seculo-21.jpg?v=20261223" alt="Logomarca de Rede Século 21" loading="lazy" />
+          <span class="info">
+            <span class="nome">Rede Século 21</span>
+            <span class="desc">A Rede Século 21 ao vivo: programação católica, missas e programas de fé, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCumLnAQDlMZ_CVbuGNwkgBg" data-name="TV Pai Eterno" data-desc="A TV Pai Eterno ao vivo, direto do Santuário Basílica do Divino Pai Eterno, em Trindade (GO): missas e novenas, no player oficial do canal no YouTube." data-live="_4XT92o4LyI" aria-label="Assistir TV Pai Eterno ao vivo dentro do portal">
+          <img src="assets/tv-pai-eterno.jpg?v=20261223" alt="Logomarca de TV Pai Eterno" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Pai Eterno</span>
+            <span class="desc">A TV Pai Eterno ao vivo, direto do Santuário Basílica do Divino Pai Eterno, em Trindade (GO): missas e novenas, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <h2 class="grupo">Governo federal · Instituições</h2>
+        <button type="button" class="canal" data-channel="UCsW4QSB1USsu9ouuFUWe4Iw" data-name="TV STF" data-desc="Sessões plenárias e julgamentos do Supremo Tribunal Federal ao vivo, no player oficial do canal do STF no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal." data-live="kCyGQEcQv6c" aria-label="Assistir TV STF ao vivo dentro do portal">
+          <img src="assets/tv-stf.jpg?v=20261223" alt="Logomarca de TV STF" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV STF</span>
+            <span class="desc">Sessões plenárias e julgamentos do Supremo Tribunal Federal ao vivo, no player oficial do canal do STF no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal.</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+        <button type="button" class="canal" data-channel="UC1kilS1DdyYOEGItHPRukBw" data-name="TV TSE · Justiça Eleitoral" data-desc="Sessões e programas do Tribunal Superior Eleitoral, no canal oficial da Justiça Eleitoral no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal." data-live="" aria-label="Assistir TV TSE · Justiça Eleitoral ao vivo dentro do portal">
+          <img src="assets/tv-tse.jpg?v=20261223" alt="Logomarca de TV TSE · Justiça Eleitoral" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV TSE · Justiça Eleitoral</span>
+            <span class="desc">Sessões e programas do Tribunal Superior Eleitoral, no canal oficial da Justiça Eleitoral no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCC6ZtRDGzrqZFElbm_7T4TA" data-name="TV TCU" data-desc="Sessões e programas do Tribunal de Contas da União ao vivo, no player oficial do canal do TCU no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal." data-live="" aria-label="Assistir TV TCU ao vivo dentro do portal">
+          <img src="assets/tv-tcu.jpg?v=20261223" alt="Logomarca de TV TCU" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV TCU</span>
+            <span class="desc">Sessões e programas do Tribunal de Contas da União ao vivo, no player oficial do canal do TCU no YouTube. Fora dos horários de sessão, o popup mostra os vídeos recentes do canal.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCFn0o-IvrLrsCXcA0K2VVhw" data-name="TV Exército" data-desc="A TV Verde-Oliva, canal oficial do Exército Brasileiro no YouTube: programas e transmissões da Força Terrestre." data-live="" aria-label="Assistir TV Exército ao vivo dentro do portal">
+          <img src="assets/tv-exercito.jpg?v=20261223" alt="Logomarca de TV Exército" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Exército</span>
+            <span class="desc">A TV Verde-Oliva, canal oficial do Exército Brasileiro no YouTube: programas e transmissões da Força Terrestre.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UC3yK8AmziUPeSPgWVgzbIOg" data-name="TV Marinha" data-desc="O canal oficial da Marinha do Brasil no YouTube: programas, cerimônias e transmissões da Força Naval." data-live="" aria-label="Assistir TV Marinha ao vivo dentro do portal">
+          <img src="assets/tv-marinha.jpg?v=20261223" alt="Logomarca de TV Marinha" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Marinha</span>
+            <span class="desc">O canal oficial da Marinha do Brasil no YouTube: programas, cerimônias e transmissões da Força Naval.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UC8cOUPWwf_EUGLLfloH8fFQ" data-name="TV FAB" data-desc="A FAB TV, no canal oficial da Força Aérea Brasileira no YouTube: programas e transmissões da Aeronáutica." data-live="" aria-label="Assistir TV FAB ao vivo dentro do portal">
+          <img src="assets/tv-fab.jpg?v=20261223" alt="Logomarca de TV FAB" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV FAB</span>
+            <span class="desc">A FAB TV, no canal oficial da Força Aérea Brasileira no YouTube: programas e transmissões da Aeronáutica.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UC_Y9Mf8o6gGAAw8eBrn3SOw" data-name="Banco Central" data-desc="Coletivas, eventos e programas do Banco Central do Brasil, com transmissões ao vivo no player oficial do canal no YouTube." data-live="" aria-label="Assistir Banco Central ao vivo dentro do portal">
+          <img src="assets/tv-banco-central.jpg?v=20261223" alt="Logomarca de Banco Central" loading="lazy" />
+          <span class="info">
+            <span class="nome">Banco Central</span>
+            <span class="desc">Coletivas, eventos e programas do Banco Central do Brasil, com transmissões ao vivo no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCPbhr02AfVb2nd5pm12BxTw" data-name="Loterias CAIXA" data-desc="Os sorteios das Loterias CAIXA ao vivo — Mega-Sena, Quina, Lotofácil e as demais modalidades — no canal oficial da CAIXA no YouTube." data-live="" aria-label="Assistir Loterias CAIXA ao vivo dentro do portal">
+          <img src="assets/tv-loterias-caixa.jpg?v=20261223" alt="Logomarca de Loterias CAIXA" loading="lazy" />
+          <span class="info">
+            <span class="nome">Loterias CAIXA</span>
+            <span class="desc">Os sorteios das Loterias CAIXA ao vivo — Mega-Sena, Quina, Lotofácil e as demais modalidades — no canal oficial da CAIXA no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCmjfysojwmJTzLmd1rYBgpw" data-name="Canal Saúde" data-desc="O Canal Saúde, da Fiocruz, ao vivo: saúde pública, ciência e o SUS, no player oficial do canal no YouTube." data-live="" aria-label="Assistir Canal Saúde ao vivo dentro do portal">
+          <img src="assets/tv-canal-saude.jpg?v=20261223" alt="Logomarca de Canal Saúde" loading="lazy" />
+          <span class="info">
+            <span class="nome">Canal Saúde</span>
+            <span class="desc">O Canal Saúde, da Fiocruz, ao vivo: saúde pública, ciência e o SUS, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCXo2rqv4LNLnwX11kfYsoig" data-name="TV Escola" data-desc="A TV Escola, do Ministério da Educação, ao vivo: aulas e programas educativos, no player oficial do canal no YouTube." data-live="" aria-label="Assistir TV Escola ao vivo dentro do portal">
+          <img src="assets/tv-escola.jpg?v=20261223" alt="Logomarca de TV Escola" loading="lazy" />
+          <span class="info">
+            <span class="nome">TV Escola</span>
+            <span class="desc">A TV Escola, do Ministério da Educação, ao vivo: aulas e programas educativos, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <button type="button" class="canal" data-channel="UCUUU5zBnxg55vaXymuFJDPw" data-name="UnBTV" data-desc="A UnBTV, a TV universitária da Universidade de Brasília: programas, eventos e transmissões ao vivo, no player oficial do canal no YouTube." data-live="" aria-label="Assistir UnBTV ao vivo dentro do portal">
+          <img src="assets/tv-unbtv.jpg?v=20261223" alt="Logomarca de UnBTV" loading="lazy" />
+          <span class="info">
+            <span class="nome">UnBTV</span>
+            <span class="desc">A UnBTV, a TV universitária da Universidade de Brasília: programas, eventos e transmissões ao vivo, no player oficial do canal no YouTube.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <h2 class="grupo">Esporte</h2>
+        <button type="button" class="canal" data-channel="UCZiYbVptd3PVPf4f6eR6UaQ" data-name="CazéTV" data-desc="A CazéTV ao vivo: futebol e esporte com transmissões ao vivo gratuitas — jogos, coberturas e programas — no player oficial do canal no YouTube. Fora dos horários de transmissão, o popup mostra a tela do Observatório com o aviso de que o canal não está ao vivo agora." data-live="" aria-label="Assistir CazéTV ao vivo dentro do portal">
+          <img src="assets/tv-cazetv.jpg?v=20261223" alt="Logomarca de CazéTV" loading="lazy" />
+          <span class="info">
+            <span class="nome">CazéTV</span>
+            <span class="desc">A CazéTV ao vivo: futebol e esporte com transmissões ao vivo gratuitas — jogos, coberturas e programas — no player oficial do canal no YouTube. Fora dos horários de transmissão, o popup mostra a tela do Observatório com o aviso de que o canal não está ao vivo agora.</span>
+          </span>
+          <span class="assistir">Assistir</span>
+        </button>
+        <h2 class="grupo">Mundo e Ciência</h2>
+        <button type="button" class="canal" data-channel="UCLA_DiR1FfKNvjuUpBHmylQ" data-name="NASA" data-desc="A NASA ao vivo: a transmissão oficial da Estação Espacial Internacional (ISS) e as missões da agência espacial americana, no player oficial do canal no YouTube. Canal incluído por escolha do dono do portal em 23/12/2026 — \" data-live="PhI1EBqEcmc" aria-label="Assistir NASA ao vivo dentro do portal">
+          <img src="assets/tv-nasa.jpg?v=20261223" alt="Logomarca de NASA" loading="lazy" />
+          <span class="info">
+            <span class="nome">NASA</span>
+            <span class="desc">A NASA ao vivo: a transmissão oficial da Estação Espacial Internacional (ISS) e as missões da agência espacial americana, no player oficial do canal no YouTube. Canal incluído por escolha do dono do portal em 23/12/2026 — \</span>
+          </span>
+          <span class="badge-live"><span class="dot"></span>AO VIVO</span>
+        </button>
+      </nav>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p class="bordao">Fique com a gente, fique bem informado.</p>
+        <p>“Primeiro a verdade. Depois a clareza. Por último, a elegância da apresentação.”</p>
+        <p><a href="index.html">← Voltar à página inicial do portal</a></p>
+        <p>© 2026 A Gazeta Diária · Observatório Online · Canaã dos Carajás — PA · Edições diárias às 7h, 10h, 13h, 16h, 19h e 22h.</p>
+      </div>
+    </footer>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+      (function(){
+        var palco = document.getElementById('palco');
+        var nome = document.getElementById('palcoNome');
+        var desc = document.getElementById('palcoDesc');
+        var badge = document.getElementById('palcoBadge');
+        var offline = document.getElementById('offline');
+        var player = null, atual = null, tentouDireto = false;
+        var seqTv = 0, emStream = false, pendenteApi = 0;
+        // CANAIS SEM LIVE NESTA RODADA — espelho do TV_SEM_LIVE do
+        // index corrente (blob 457819ae, 26/12/2026). Na home, canal
+        // fora do mapa de lives NAO carrega embed nenhum: o clique
+        // mostra direto a tela offline da casa. A tv.html nasceu
+        // divergente (carregava o live_stream desses canais) e foi
+        // essa divergencia que gerou o defeito achado no Teste do
+        // Gesto de 26/12/2026 ~16:40: o embed live_stream de canal
+        // sem live exibiu a tela de erro do proprio YouTube ("Este
+        // video nao esta disponivel", com botao "Assistir no
+        // YouTube") e a tela offline da casa nunca entrou — a
+        // deteccao so aceitava o erro 100 da API, que esse caminho
+        // nao dispara de forma confiavel.
+        var TV_SEM_LIVE_TV = {
+    "UCumKvcgpO2MCQ45pi-fXf_g": 1,
+    "UCcmbSgSpK0dQhw3IBaBGo-g": 1,
+    "UC6V9mqiVuzd-v3ozUfCtZFA": 1,
+    "UCGm27Ndv8a-0yUJFVpRwkDQ": 1,
+    "UCoa-D_VfMkFrCYodrOC9-mA": 1,
+    "UCSv9d0kQegylHWpP83jWSQg": 1,
+    "UCd7VVhgnd2eCv9JEghvR_1w": 1,
+    "UC-ZkSRh-7UEuwXJQ9UMCFJA": 1,
+    "UC1kilS1DdyYOEGItHPRukBw": 1,
+    "UC3yK8AmziUPeSPgWVgzbIOg": 1,
+    "UC8cOUPWwf_EUGLLfloH8fFQ": 1,
+    "UC9HfoVVq3gYAP2NBO56rFnA": 1,
+    "UCC6ZtRDGzrqZFElbm_7T4TA": 1,
+    "UCFbCGwTBgfVIH57zepBJekg": 1,
+    "UCFn0o-IvrLrsCXcA0K2VVhw": 1,
+    "UCTmPSGit7YcUlq9Z6Xprwiw": 1,
+    "UCUUU5zBnxg55vaXymuFJDPw": 1,
+    "UCXo2rqv4LNLnwX11kfYsoig": 1,
+    "UCZiYbVptd3PVPf4f6eR6UaQ": 1,
+    "UC_Y9Mf8o6gGAAw8eBrn3SOw": 1,
+    "UCgHFaBJ_OL6q7gwk88UUxVg": 1,
+    "UCgxHcOl2hA1It6QOfOLyJLA": 1,
+    "UCjOJvvYe6tyEHY21OD33h8A": 1,
+    "UCmjfysojwmJTzLmd1rYBgpw": 1,
+    "UCtNTVftCkwQWQCZImaYFUjw": 1,
+    "UCwQ6N3gJGWFG8bXgaxkedIw": 1,
+    "UCyHK5OwqtBksa0ItQRG1uVA": 1,
+    "UCPbhr02AfVb2nd5pm12BxTw": 1,
+    "UCLgti7NuK0RuW9wty-fxPjQ": 1,
+    "UCKdKqdPhuSzEmiYiM1bQ89w": 1,
+};
+        function mostrarOffline(){
+          // Igual a home: para o iframe (nada do YouTube por baixo)
+          // e mostra a tela offline da casa.
+          seqTv++;
+          pendenteApi = 0;
+          player = null;
+          document.getElementById('playerHost').innerHTML = '';
+          offline.style.display = 'block';
+        }
+        function embedUrl(id, direto){
+          if (direto) return 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1';
+          return 'https://www.youtube.com/embed/live_stream?channel=' + id + '&autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1';
+        }
+        function montarIframe(src){
+          var host = document.getElementById('playerHost');
+          host.innerHTML = '';
+          seqTv++;
+          var minhaSeq = seqTv;
+          emStream = src.indexOf('live_stream') !== -1;
+          var f = document.createElement('iframe');
+          f.id = 'tvFrameTv'; f.src = src; f.title = 'Player do canal ao vivo';
+          f.setAttribute('allow', 'accelerometer; autoplay; encrypted-media; picture-in-picture');
+          f.setAttribute('allowfullscreen', '');
+          host.appendChild(f);
+          ligarApi(minhaSeq);
+        }
+        function ligarApi(minhaSeq){
+          // Se a API do YouTube ainda nao carregou na hora do
+          // clique, o player e ligado quando ela ficar pronta —
+          // antes, sem a API nao havia deteccao de erro nenhuma.
+          // A sequencia impede erro de um player antigo (canal
+          // anterior) de atingir o canal atual.
+          if (window.YT && YT.Player){
+            player = new YT.Player('tvFrameTv', { events: { onError: function(e){ if (minhaSeq === seqTv) onErro(e); } } });
+            pendenteApi = 0;
+          } else {
+            pendenteApi = minhaSeq;
+          }
+        }
+        function onErro(e){
+          var cod = e && e.data;
+          if (emStream){
+            // Caminho live_stream: a prova de que nao ha live pode
+            // vir como erro 100 (sem live), 101/150 (incorporacao
+            // negada) ou 5 — todos terminais neste endereco: entra
+            // a tela offline da casa, nunca a tela de erro do
+            // YouTube.
+            if (cod === 100 || cod === 101 || cod === 150 || cod === 5) mostrarOffline();
+            return;
+          }
+          // Regra da casa: tela offline SO com prova (erro 100 = sem live).
+          if (cod !== 100) return;
+          if (atual && atual.live && !tentouDireto){
+            tentouDireto = true;
+            montarIframe(embedUrl(atual.channel, false));
+            return;
+          }
+          mostrarOffline();
+        }
+        window.onYouTubeIframeAPIReady = function(){ if (pendenteApi) ligarApi(pendenteApi); };
+        function abrir(btn){
+          atual = { channel: btn.getAttribute('data-channel'), live: btn.getAttribute('data-live') || '' };
+          tentouDireto = false;
+          nome.textContent = btn.getAttribute('data-name');
+          desc.textContent = btn.getAttribute('data-desc');
+          badge.style.display = atual.live ? 'inline-flex' : 'none';
+          offline.style.display = 'none';
+          palco.classList.add('aberto');
+          if (!atual.live && TV_SEM_LIVE_TV[atual.channel]){
+            // Igual a home: canal sem live nesta rodada nao carrega
+            // embed — a tela offline da casa entra direto no clique.
+            mostrarOffline();
+          }
+          else if (atual.live) montarIframe(embedUrl(atual.live, true));
+          else montarIframe(embedUrl(atual.channel, false));
+          palco.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        var botoes = document.querySelectorAll('.canal');
+        for (var i = 0; i < botoes.length; i++) botoes[i].addEventListener('click', function(){ abrir(this); });
+        document.getElementById('palcoFechar').addEventListener('click', function(){
+          palco.classList.remove('aberto');
+          seqTv++;
+          pendenteApi = 0;
+          player = null;
+          document.getElementById('playerHost').innerHTML = '';
+          offline.style.display = 'none';
+          atual = null;
+        });
+      })();
+    </script>
+  </body>
+</html>
