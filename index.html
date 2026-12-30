@@ -61,6 +61,143 @@
       .whats a{ background:#fff; color:#075E54; font-weight:bold; text-decoration:none; padding:10px 16px; border-radius:999px; }
       .whats strong{ color:#04331f; font-size:1.05rem; }
       .radio audio{ width:100%; }
+
+      /* ---------- bloco de tempo (mesmo padrao tecnico da home do portal,
+         adaptado a paleta desta pagina) ---------- */
+      .tempo-now{
+        margin-top:12px;background:var(--marinho);color:#fff;border-radius:10px;
+        padding:18px 16px 16px;box-shadow:0 1px 4px rgba(8,16,40,.08);
+      }
+      .tempo-main{display:flex;align-items:center;gap:16px}
+      .tempo-icon{
+        flex:none;width:64px;height:64px;border-radius:50%;
+        background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;
+      }
+      .tempo-icon svg{width:38px;height:38px;stroke:#ffd34d;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      .tempo-icon svg .fillp{fill:#ffd34d;stroke:none}
+      .tempo-icon svg.cloudy{stroke:#C6D2E2}
+      .tempo-icon svg.rainy{stroke:#7db8ff}
+      .tempo-icon svg.stormy{stroke:#ffb3b7}
+      .tempo-temp{font-size:3rem;font-weight:900;line-height:1;letter-spacing:-.02em}
+      .tempo-temp sup{font-size:1.3rem;font-weight:800;color:#ff8a8f;vertical-align:top}
+      .tempo-cond{margin-top:5px;font-weight:700;font-size:.98rem;line-height:1.3;color:#c9d4f2}
+      .tempo-grid{
+        display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;
+      }
+      .tempo-grid .cell{
+        background:rgba(255,255,255,.08);border-radius:8px;padding:10px 12px;
+      }
+      .tempo-grid .k{
+        display:block;font-size:.64rem;font-weight:800;letter-spacing:.12em;
+        text-transform:uppercase;color:#c9d4f2;
+      }
+      .tempo-grid .v{display:block;margin-top:3px;font-size:1.12rem;font-weight:900}
+      .tempo-grid .v.max{color:#ff8a8f}
+      .tempo-grid .v.min{color:#9ec5ff}
+      .tempo-fonte{
+        display:inline-flex;align-items:center;gap:7px;margin-top:12px;
+        background:#fff;color:var(--marinho);font-weight:900;font-size:.72rem;
+        letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px;
+      }
+      .tempo-fonte b{color:var(--vermelho);letter-spacing:.02em}
+      .tempo-desc{margin:12px 0 0;font-size:.94rem;line-height:1.5;color:#fff}
+      .tempo-days{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+      .tempo-days li{
+        display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);
+        border-radius:8px;padding:8px 12px;font-size:.86rem;
+      }
+      .tempo-days .d{font-weight:900;min-width:74px}
+      .tempo-days .c{flex:1;color:#fff;font-weight:600;line-height:1.3}
+      .tempo-days .mm{font-weight:900;white-space:nowrap}
+      .tempo-days .mm .mn{color:#9ec5ff}
+      .tempo-days .mm .mx{color:#ff8a8f}
+      .tempo-cred{margin:10px 0 0;font-size:.74rem;color:#5c6577}
+      .tempo-cred button{
+        background:none;border:0;padding:0;cursor:pointer;font:inherit;
+        color:var(--vermelho);font-weight:700;text-decoration:none;
+      }
+      .tempo-cred button:hover{text-decoration:underline}
+      .tempo-open{
+        display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+        margin-top:14px;cursor:pointer;font:inherit;font-weight:900;font-size:.92rem;
+        background:var(--vermelho);color:#fff;border:0;border-radius:9px;
+        padding:13px 16px;min-height:50px;
+      }
+      .tempo-open:hover{background:#b81a21}
+      .tempo-open svg{width:20px;height:20px;fill:currentColor;flex:none}
+
+      /* ---------- painel do tempo ---------- */
+      .tempo-modal{
+        position:fixed;inset:0;z-index:210;display:flex;align-items:flex-end;justify-content:center;
+      }
+      .tempo-modal[hidden]{display:none}
+      .tempo-backdrop{position:absolute;inset:0;background:rgba(4,8,22,.72)}
+      .tempo-panel{
+        position:relative;background:#fff;color:var(--texto);
+        width:100%;max-width:560px;height:100dvh;max-height:100dvh;
+        overflow-y:auto;border-radius:0;box-shadow:0 -12px 48px rgba(0,0,0,.45);
+        overscroll-behavior:contain;padding:20px 18px 24px;
+      }
+      @media(min-width:768px){
+        .tempo-modal{align-items:center;padding:28px 20px}
+        .tempo-panel{border-radius:16px;max-height:calc(100dvh - 56px);padding:26px 28px 30px}
+      }
+      .tempo-panel-head{display:flex;align-items:flex-start;gap:14px}
+      .tempo-panel h2{
+        margin:0;font-size:1.35rem;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15;
+      }
+      .tempo-panel h2 em{font-style:normal;color:var(--vermelho)}
+      .tempo-panel .sub{
+        margin:7px 0 0;font-size:.96rem;line-height:1.5;color:#5c6577;
+      }
+      .tempo-close{
+        margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;
+        background:var(--vermelho);color:#fff;border:0;cursor:pointer;
+        font:inherit;font-weight:900;font-size:.9rem;padding:12px 16px;min-height:48px;
+        border-radius:999px;box-shadow:0 6px 20px rgba(8,16,40,.35);
+      }
+      .tempo-close:hover{background:#b81a21}
+      .tempo-close svg{width:16px;height:16px;fill:currentColor}
+      .tempo-fonte-painel{
+        display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+        background:var(--marinho);color:#fff;font-weight:900;font-size:.72rem;
+        letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;
+      }
+      .tempo-fonte-painel b{color:#ff8a8f;letter-spacing:.02em}
+      .ct-hoje{
+        margin-top:14px;background:var(--marinho);color:#fff;border-radius:12px;padding:18px 16px;
+      }
+      .ct-hoje .tempo-main{display:flex;align-items:center;gap:16px}
+      .ct-desc{margin:12px 0 0;font-size:.96rem;line-height:1.55;color:#fff}
+      .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+      @media(min-width:560px){.ct-grid{grid-template-columns:repeat(3,1fr)}}
+      .ct-grid .cell{background:rgba(255,255,255,.08);border-radius:8px;padding:10px 12px}
+      .ct-grid .k{display:block;font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+      .ct-grid .v{display:block;margin-top:3px;font-size:1.05rem;font-weight:900;line-height:1.3}
+      .ct-grid .v.max{color:#ff8a8f}
+      .ct-grid .v.min{color:#9ec5ff}
+      .ct-titulo{
+        margin:22px 0 10px;font-size:.78rem;font-weight:900;letter-spacing:.13em;
+        text-transform:uppercase;color:var(--marinho);display:flex;align-items:center;gap:10px;
+      }
+      .ct-titulo::after{content:"";flex:1;height:1px;background:#ffd9e4}
+      .ct-days{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+      .ct-days li{
+        display:flex;align-items:center;gap:12px;background:#fff7fa;
+        border:1px solid #ffd9e4;border-radius:10px;padding:12px 14px;
+      }
+      .ct-days .d{min-width:86px}
+      .ct-days .d b{display:block;font-weight:900;font-size:.92rem;line-height:1.2}
+      .ct-days .d span{font-size:.76rem;font-weight:700;color:#5c6577}
+      .ct-days .c{flex:1;font-size:.88rem;font-weight:600;line-height:1.4;min-width:0}
+      .ct-days .c small{display:block;font-weight:700;color:#5c6577;margin-top:2px}
+      .ct-days .mm{font-weight:900;font-size:1.02rem;white-space:nowrap}
+      .ct-days .mm .mn{color:#2563eb}
+      .ct-days .mm .mx{color:var(--vermelho)}
+      .tempo-panel .cred{margin:16px 0 0;font-size:.78rem;line-height:1.55;color:#5c6577;text-align:center}
+      .tempo-panel .cred a{color:var(--vermelho);font-weight:800;text-decoration:none}
+      .tempo-panel .cred a:hover{text-decoration:underline}
+      body.tempo-open-body{overflow:hidden}
       footer{ background:var(--marinho); color:#dbe4ff; padding:20px 16px 90px; margin-top:8px; }
       footer .dentro{ max-width:1100px; margin:0 auto; }
       footer a{ color:#ffd9e4; }
@@ -124,6 +261,48 @@
           <span class="chip">São Pedro da Aldeia</span><span class="chip">Iguaba Grande</span><span class="chip">Araruama</span>
         </div>
         <p>O peso da pauta aqui é turismo, praias e temporada primeiro — depois serviços e cidade, segurança, política local, cultura e eventos. As fontes são as oficiais da região: prefeituras, câmaras, Polícia Civil do RJ, Defesa Civil e Bombeiros.</p>
+      </section>
+
+      <!-- BLOCO DE TEMPO — Armação dos Búzios (RJ). Mesmo padrão técnico
+           do bloco de tempo da home do portal (estrutura tempo-* + painel
+           interno que abre sem sair da página), com os dados da rota de
+           previsão da casa (Open-Meteo) para as coordenadas de Armação
+           dos Búzios: latitude -22.75357, longitude -41.88048. Como na
+           home, os dados reais da fonte são consultados e embutidos na
+           página, com a fonte creditada. Consulta: 30/12/2026, 16h30
+           (horário de Belém). -->
+      <section class="cartao" id="tempo" data-lat="-22.75357" data-lng="-41.88048" aria-label="Previsão do tempo em Armação dos Búzios — fonte Open-Meteo">
+        <h2>Tempo em Armação dos Búzios</h2>
+        <div class="tempo-now" id="tempoNow">
+          <div class="tempo-main">
+            <span class="tempo-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7" r="2.6" class="fillp"/><path d="M7.5 1.8v1.4M1.8 7h1.4M3.6 3.2l1 1M11.4 3.2l-1 1"/><path class="cloudp" d="M10 20.5h7.2a3.6 3.6 0 0 0 .7-7.1A5.4 5.4 0 0 0 7.4 15 3.2 3.2 0 0 0 10 20.5z"/></svg></span>
+            <div>
+              <div class="tempo-temp">28<sup>°C</sup></div>
+              <div class="tempo-cond">Agora · Céu limpo</div>
+            </div>
+          </div>
+          <p class="tempo-desc">Céu limpo o dia todo, sem chuva. Noite de tempo aberto, ainda sem nuvens. Vento de nordeste forte ao longo do dia, com rajadas.</p>
+          <div class="tempo-grid">
+            <div class="cell"><span class="k">Máxima hoje</span><span class="v max">32°C</span></div>
+            <div class="cell"><span class="k">Mínima hoje</span><span class="v min">25°C</span></div>
+            <div class="cell"><span class="k">Sensação</span><span class="v">27° a 35°</span></div>
+            <div class="cell"><span class="k">Chuva</span><span class="v">0,0 mm</span></div>
+            <div class="cell"><span class="k">Umidade</span><span class="v">56% a 89%</span></div>
+            <div class="cell"><span class="k">Vento</span><span class="v">ENE · 34 km/h</span></div>
+          </div>
+          <ul class="tempo-days" aria-label="Próximos dias em Armação dos Búzios">
+            <li><span class="d">Qui · 31</span><span class="c">Céu limpo</span><span class="mm"><span class="mn">26°</span> / <span class="mx">32°</span></span></li>
+            <li><span class="d">Sex · 01</span><span class="c">Sol com poucas nuvens</span><span class="mm"><span class="mn">25°</span> / <span class="mx">30°</span></span></li>
+            <li><span class="d">Sáb · 02</span><span class="c">Chuvisco leve</span><span class="mm"><span class="mn">24°</span> / <span class="mx">29°</span></span></li>
+            <li><span class="d">Dom · 03</span><span class="c">Nublado</span><span class="mm"><span class="mn">24°</span> / <span class="mx">29°</span></span></li>
+          </ul>
+          <span class="tempo-fonte">Fonte: <b>Open-Meteo</b></span>
+        </div>
+        <p class="tempo-cred">Previsão do <button type="button" data-open-tempo>Open-Meteo</button> para Armação dos Búzios (RJ), consultada em 30/12/2026 — alertas oficiais: INMET</p>
+        <button type="button" class="tempo-open" data-open-tempo>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+          Previsão completa do Open-Meteo
+        </button>
       </section>
 
       <section class="cartao">
@@ -384,6 +563,110 @@
         } else {
           aoResolver(contar);
         }
+      })();
+    </script>
+
+    <!-- PAINEL DO TEMPO — Open-Meteo para Armação dos Búzios (RJ),
+         coordenadas -22.75357, -41.88048. Mesmo padrão do painel da
+         home: os dados reais da página pública da fonte, consultados
+         em 30/12/2026, com a fonte creditada e o link oficial abaixo —
+         tudo dentro do portal, no padrão de retenção da casa. -->
+    <div class="tempo-modal" id="tempoModal" hidden role="dialog" aria-modal="true" aria-labelledby="tempoTitle">
+      <div class="tempo-backdrop" id="tempoBackdrop"></div>
+      <div class="tempo-panel" id="tempoPanel">
+        <div class="tempo-panel-head">
+          <div>
+            <h2 id="tempoTitle">Previsão do <em>tempo</em></h2>
+            <p class="sub">Armação dos Búzios (RJ) — hoje, quarta-feira, 30 de dezembro de 2026, e os próximos dias, com os dados do Open-Meteo.</p>
+          </div>
+          <button type="button" class="tempo-close" id="tempoClose" aria-label="Fechar previsão do tempo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            Fechar
+          </button>
+        </div>
+        <span class="tempo-fonte-painel">Fonte: <b>Open-Meteo</b></span>
+        <div class="ct-hoje">
+          <div class="tempo-main">
+            <span class="tempo-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7" r="2.6" class="fillp"/><path d="M7.5 1.8v1.4M1.8 7h1.4M3.6 3.2l1 1M11.4 3.2l-1 1"/><path class="cloudp" d="M10 20.5h7.2a3.6 3.6 0 0 0 .7-7.1A5.4 5.4 0 0 0 7.4 15 3.2 3.2 0 0 0 10 20.5z"/></svg></span>
+            <div>
+              <div class="tempo-temp">28<sup>°C</sup></div>
+              <div class="tempo-cond">Agora · Céu limpo · sensação de 28°C</div>
+            </div>
+          </div>
+          <p class="ct-desc">Céu limpo o dia todo, sem nuvens e sem chuva. Noite de tempo aberto. O vento de nordeste sopra forte, com rajadas ao longo do dia — e o INMET mantém alerta de onda de calor para a região.</p>
+          <div class="ct-grid">
+            <div class="cell"><span class="k">Máxima hoje</span><span class="v max">32°C</span></div>
+            <div class="cell"><span class="k">Mínima hoje</span><span class="v min">25°C</span></div>
+            <div class="cell"><span class="k">Sensação térmica</span><span class="v">27° a 35°</span></div>
+            <div class="cell"><span class="k">Chuva</span><span class="v">0,0 mm · sem chuva</span></div>
+            <div class="cell"><span class="k">Umidade do ar</span><span class="v">56% a 89%</span></div>
+            <div class="cell"><span class="k">Vento</span><span class="v">ENE · 34 km/h</span></div>
+            <div class="cell"><span class="k">Rajada</span><span class="v">ENE · 63 km/h</span></div>
+            <div class="cell"><span class="k">Sol</span><span class="v">05:04 às 18:35</span></div>
+            <div class="cell"><span class="k">Arco-íris</span><span class="v">Sem probabilidade</span></div>
+          </div>
+        </div>
+        <h3 class="ct-titulo">Próximos dias</h3>
+        <ul class="ct-days">
+          <li><span class="d"><b>Quinta</b><span>31 de dezembro</span></span><span class="c">Céu limpo o dia todo. Noite de tempo aberto, sem nuvens.<small>Chuva: 0,0 mm · sem chuva</small></span><span class="mm"><span class="mn">26°</span> / <span class="mx">32°</span></span></li>
+          <li><span class="d"><b>Sexta</b><span>1 de janeiro</span></span><span class="c">Sol com poucas nuvens durante o dia. Noite de tempo aberto.<small>Chuva: 0,0 mm · sem chuva</small></span><span class="mm"><span class="mn">25°</span> / <span class="mx">30°</span></span></li>
+          <li><span class="d"><b>Sábado</b><span>2 de janeiro</span></span><span class="c">Nuvens ao longo do dia, com chuvisco leve em parte do dia.<small>Chuva: 0,2 mm · 34% de chance</small></span><span class="mm"><span class="mn">24°</span> / <span class="mx">29°</span></span></li>
+          <li><span class="d"><b>Domingo</b><span>3 de janeiro</span></span><span class="c">Nublado durante o dia e à noite.<small>Chuva: 0,0 mm · 17% de chance</small></span><span class="mm"><span class="mn">24°</span> / <span class="mx">29°</span></span></li>
+          <li><span class="d"><b>Segunda</b><span>4 de janeiro</span></span><span class="c">Nublado durante o dia e à noite.<small>Chuva: 0,0 mm · 12% de chance</small></span><span class="mm"><span class="mn">25°</span> / <span class="mx">30°</span></span></li>
+        </ul>
+        <p class="cred">Fonte: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo — Armação dos Búzios (RJ)</a> · Dados consultados em 30 de dezembro de 2026, às 16h30 (horário de Belém), para as coordenadas -22.75357, -41.88048. A previsão muda ao longo do dia: confira a página da fonte para a atualização mais recente.</p>
+      </div>
+    </div>
+
+    <script>
+      // Painel do tempo: o crédito da fonte e o botão do bloco abrem o
+      // painel interno com a previsão do Open-Meteo para Armação dos
+      // Búzios (RJ) — hoje e os próximos dias, com a fonte creditada
+      // dentro do próprio painel (retenção: nada sai do portal para
+      // ver a previsão). Mesmo comportamento do painel da home.
+      (function(){
+        var modal = document.getElementById('tempoModal');
+        if (!modal) return;
+        var panel = document.getElementById('tempoPanel');
+        var backdrop = document.getElementById('tempoBackdrop');
+        var closeBtn = document.getElementById('tempoClose');
+        var lastFocus = null;
+        var lastScrollY = 0;
+
+        function openTempo(ev){
+          if (ev) ev.preventDefault();
+          lastFocus = document.activeElement;
+          lastScrollY = window.scrollY || window.pageYOffset || 0;
+          modal.hidden = false;
+          document.body.classList.add('tempo-open-body');
+          panel.scrollTop = 0;
+          closeBtn.focus();
+        }
+        function closeTempo(){
+          modal.hidden = true;
+          document.body.classList.remove('tempo-open-body');
+          window.scrollTo(0, lastScrollY);
+          if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
+        }
+
+        document.querySelectorAll('[data-open-tempo]').forEach(function(el){
+          el.addEventListener('click', openTempo);
+        });
+        closeBtn.addEventListener('click', closeTempo);
+        backdrop.addEventListener('click', closeTempo);
+        document.addEventListener('keydown', function(ev){
+          if (modal.hidden) return;
+          if (ev.key === 'Escape'){ closeTempo(); return; }
+          if (ev.key === 'Tab'){
+            var f = panel.querySelectorAll('a[href], button:not([disabled]), input');
+            var lista = [];
+            f.forEach(function(n){ if (n.offsetParent !== null || n === closeBtn) lista.push(n); });
+            if (!lista.length) return;
+            var primeiro = lista[0], ultimo = lista[lista.length - 1];
+            if (ev.shiftKey && document.activeElement === primeiro){ ev.preventDefault(); ultimo.focus(); }
+            else if (!ev.shiftKey && document.activeElement === ultimo){ ev.preventDefault(); primeiro.focus(); }
+          }
+        });
       })();
     </script>
 
