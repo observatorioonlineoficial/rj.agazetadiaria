@@ -62,6 +62,20 @@
       .whats strong{ color:#04331f; font-size:1.05rem; }
       .radio audio{ width:100%; }
 
+      /* ---------- cards de noticias (ciclo de teste 1 — 30/12/2026) ---------- */
+      .grade-noticias{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+      .cartao-noticia{ border:1px solid #ffd9e4; border-radius:12px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+      .cartao-noticia img{ width:100%; height:auto; display:block; }
+      .cartao-noticia .corpo{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:8px; }
+      .cartao-noticia .ed{ align-self:flex-start; background:var(--marinho); color:#fff; font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:4px 9px; border-radius:6px; }
+      .cartao-noticia .ed.furo{ background:var(--vermelho); }
+      .cartao-noticia h3{ margin:0; font-size:1.05rem; line-height:1.35; color:var(--marinho); }
+      .cartao-noticia h3 a{ color:inherit; text-decoration:none; }
+      .cartao-noticia h3 a:hover{ color:var(--vermelho); }
+      .cartao-noticia p{ margin:0; font-size:.92rem; line-height:1.5; color:#3c465e; }
+      .cartao-noticia .quando{ font-size:.78rem; color:#5c6577; }
+
+
       /* ---------- bloco de tempo (mesmo padrao tecnico da home do portal,
          adaptado a paleta desta pagina) ---------- */
       .tempo-now{
@@ -221,7 +235,7 @@
     <div class="faixa-vermelha" role="region" aria-label="Últimas notícias">
       <div class="dentro">
         <span class="rotulo">ÚLTIMAS NOTÍCIAS</span>
-        <span class="texto">Braço RJ em implantação — a cobertura da Região dos Lagos está sendo montada, direto das fontes oficiais.</span>
+        <span class="texto">Réveillon na Região dos Lagos: lancha tomba em Búzios com quatro mortos; Cabo Frio fecha a orla e larga a Corrida da Virada às 6h de quinta (31).</span>
       </div>
     </div>
 
@@ -245,10 +259,54 @@
     <main>
       <section class="cartao" id="noticias">
         <h2>Notícias do Dia — Região dos Lagos</h2>
-        <div class="implantacao">
-          <strong>EM IMPLANTAÇÃO</strong>
-          <p>Este é o braço RJ do portal A Gazeta Diária — um portal só, as mesmas regras da casa. A produção de notícias deste braço segue o mesmo gate de qualidade do portal principal e começa por ordem expressa do Giovani. Nenhuma notícia foi publicada aqui ainda — e nenhuma audiência é inventada: o contador de visitantes acima é o contador real do portal inteiro.</p>
+        <div class="grade-noticias">
+          <article class="cartao-noticia" data-braco="GAZETA RJ">
+            <a href="noticias/buzios-lancha-tomba-quatro-mortos-2026-12-30.html"><img src="assets/rj-2026-12-30-buzios-acidente.jpg" alt="Embarcações ancoradas na Praia dos Ossos, em Armação dos Búzios — a área do acidente náutico" loading="lazy" /></a>
+            <div class="corpo">
+              <span class="ed furo">FURO — Segurança</span>
+              <h3><a href="noticias/buzios-lancha-tomba-quatro-mortos-2026-12-30.html">Lancha tomba em Búzios, quatro pessoas morrem e condutor é preso em flagrante</a></h3>
+              <p>Embarcação tombou com o mar revolto entre João Fernandes e a Praia dos Ossos no fim da tarde de segunda (29). Bombeiros contaram 25 vítimas; corpo do desaparecido foi localizado na manhã desta quarta (30).</p>
+              <span class="quando">30/12/2026 — Região dos Lagos (RJ)</span>
+            </div>
+          </article>
+          <article class="cartao-noticia" data-braco="GAZETA RJ">
+            <a href="noticias/cabo-frio-corrida-da-virada-2026-12-30.html"><img src="assets/rj-2026-12-30-cabofrio-corrida.jpg" alt="Praia do Forte e Forte São Mateus, em Cabo Frio — ponto de chegada da Corrida da Virada" loading="lazy" /></a>
+            <div class="corpo">
+              <span class="ed">Esporte e serviço</span>
+              <h3><a href="noticias/cabo-frio-corrida-da-virada-2026-12-30.html">Cabo Frio: Corrida da Virada larga às 6h desta quinta (31) e ruas fecham a partir das 5h</a></h3>
+              <p>Sexta edição da prova de 5 km sai da Avenida Quatro Estações, no Novo Portinho, e chega à Praça do Guta, na Praia do Forte. Guarda Civil bloqueia as vias do percurso a partir das 5h.</p>
+              <span class="quando">30/12/2026 — Região dos Lagos (RJ)</span>
+            </div>
+          </article>
+          <article class="cartao-noticia" data-braco="GAZETA RJ">
+            <a href="noticias/cabo-frio-operacao-reveillon-orla-praia-do-forte-2026-12-30.html"><img src="assets/rj-2026-12-30-cabofrio-orla.jpg" alt="Orla da Praia do Forte com banhistas e os prédios da avenida beira-mar, em Cabo Frio" loading="lazy" /></a>
+            <div class="corpo">
+              <span class="ed">Serviços e cidade</span>
+              <h3><a href="noticias/cabo-frio-operacao-reveillon-orla-praia-do-forte-2026-12-30.html">Cabo Frio: orla da Praia do Forte tem 21 pontos de interdição até 3 de janeiro e fogos de 18 minutos na virada</a></h3>
+              <p>Estacionamento está proibido na Avenida Macário Pinto Lopes desde 25/12. Programação oficial tem Roupa Nova hoje (30), Zé Neto & Cristiano após os fogos da virada e Jota Quest no dia 2.</p>
+              <span class="quando">30/12/2026 — Região dos Lagos (RJ)</span>
+            </div>
+          </article>
+          <article class="cartao-noticia" data-braco="GAZETA RJ">
+            <a href="noticias/araruama-ocupacao-100-reveillon-programacao-2026-12-30.html"><img src="assets/rj-2026-12-30-araruama-reveillon.jpg" alt="Margem da Lagoa de Araruama com banhistas e barco de pesca" loading="lazy" /></a>
+            <div class="corpo">
+              <span class="ed">Turismo e temporada</span>
+              <h3><a href="noticias/araruama-ocupacao-100-reveillon-programacao-2026-12-30.html">Araruama entra no Réveillon com hotéis lotados e shows em quatro pontos da cidade</a></h3>
+              <p>Levantamento da Secretaria Municipal de Turismo aponta 100% de ocupação na virada. Pontinha recebe Toni Garrido no dia 31; RJ-106 fecha nos dois sentidos a partir das 17h.</p>
+              <span class="quando">30/12/2026 — Região dos Lagos (RJ)</span>
+            </div>
+          </article>
+          <article class="cartao-noticia" data-braco="GAZETA RJ">
+            <a href="noticias/arraial-do-cabo-reveillon-tres-pontos-trilha-fechada-2026-12-30.html"><img src="assets/rj-2026-12-30-arraial-reveillon.jpg" alt="Faixa de areia e mar da Praia Grande, em Arraial do Cabo — palco principal do Réveillon da cidade" loading="lazy" /></a>
+            <div class="corpo">
+              <span class="ed">Turismo e temporada</span>
+              <h3><a href="noticias/arraial-do-cabo-reveillon-tres-pontos-trilha-fechada-2026-12-30.html">Arraial do Cabo: Réveillon com shows em três pontos, fogos e trilha da Praia Grande fechada até 1º de janeiro</a></h3>
+              <p>Praia Grande, Monte Alto e Figueira têm palcos gratuitos e queima de fogos. A Trilha do Vigia e a Calha estão fechadas desde 28/12 por segurança da montagem dos fogos.</p>
+              <span class="quando">30/12/2026 — Região dos Lagos (RJ)</span>
+            </div>
+          </article>
         </div>
+        <p style="margin-top:12px;font-size:.9rem;color:#5c6577">Primeiro ciclo de conteúdo do braço RJ (30/12/2026): varredura do Agente 360 nas fontes oficiais da Região dos Lagos, gate do Agente 14 com carimbo de destino GAZETA RJ e publicação só neste braço.</p>
       </section>
 
       <section class="cartao" id="territorio">
