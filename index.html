@@ -13927,37 +13927,47 @@ body{background:#FFF0F5}
             <p class="lidas-nota" id="lidasNota">Ordem editorial por enquanto — o ranking passa a valer assim que as primeiras matérias forem abertas nesta visita.</p>
           </div>
 
-          <div class="side-block tempo" id="tempo" aria-label="Previsão do tempo em Canaã dos Carajás — fonte Climatempo">
-            <h3>Tempo em Canaã dos Carajás</h3>
+          <!-- BLOCO DE TEMPO — Armação dos Búzios (RJ). Mesmo padrão técnico
+               do bloco de tempo da home do portal (estrutura tempo-* + painel
+               interno que abre sem sair da página), com os dados da rota de
+               previsão da casa (Open-Meteo) para as coordenadas de Armação
+               dos Búzios: latitude -22.75357, longitude -41.88048. Como na
+               home, os dados reais da fonte são consultados e embutidos na
+               página, com a fonte creditada. Consulta: 30/12/2026, 17h50
+               (horário de Belém). Bloco próprio do braço, restaurado após o
+               clone integral da home — o clone trouxera o bloco de Canaã
+               dos Carajás da matriz. -->
+          <div class="side-block tempo" id="tempo" data-lat="-22.75357" data-lng="-41.88048" aria-label="Previsão do tempo em Armação dos Búzios — fonte Open-Meteo">
+            <h3>Tempo em Armação dos Búzios</h3>
             <div class="tempo-now" id="tempoNow">
               <div class="tempo-main">
                 <span class="tempo-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7" r="2.6" class="fillp"/><path d="M7.5 1.8v1.4M1.8 7h1.4M3.6 3.2l1 1M11.4 3.2l-1 1"/><path class="cloudp" d="M10 20.5h7.2a3.6 3.6 0 0 0 .7-7.1A5.4 5.4 0 0 0 7.4 15 3.2 3.2 0 0 0 10 20.5z"/></svg></span>
                 <div>
-                  <div class="tempo-temp">28<sup>°C</sup></div>
-                  <div class="tempo-cond">Agora · Sol com muitas nuvens</div>
+                  <div class="tempo-temp">27<sup>°C</sup></div>
+                  <div class="tempo-cond">Agora · Céu limpo</div>
                 </div>
               </div>
-              <p class="tempo-desc">Sol com muitas nuvens durante o dia e períodos de céu nublado. Noite com muitas nuvens.</p>
+              <p class="tempo-desc">Céu limpo o dia todo, sem chuva. Fim de tarde e noite de tempo aberto, ainda sem nuvens. Vento de nordeste forte ao longo do dia, com rajadas.</p>
               <div class="tempo-grid">
-                <div class="cell"><span class="k">Máxima hoje</span><span class="v max">33°C</span></div>
-                <div class="cell"><span class="k">Mínima hoje</span><span class="v min">23°C</span></div>
-                <div class="cell"><span class="k">Sensação</span><span class="v">29° a 40°</span></div>
+                <div class="cell"><span class="k">Máxima hoje</span><span class="v max">32°C</span></div>
+                <div class="cell"><span class="k">Mínima hoje</span><span class="v min">25°C</span></div>
+                <div class="cell"><span class="k">Sensação</span><span class="v">27° a 35°</span></div>
                 <div class="cell"><span class="k">Chuva</span><span class="v">0,0 mm</span></div>
-                <div class="cell"><span class="k">Umidade</span><span class="v">51% a 94%</span></div>
-                <div class="cell"><span class="k">Vento</span><span class="v">NE · 6 km/h</span></div>
+                <div class="cell"><span class="k">Umidade</span><span class="v">56% a 89%</span></div>
+                <div class="cell"><span class="k">Vento</span><span class="v">ENE · 34 km/h</span></div>
               </div>
-              <ul class="tempo-days" aria-label="Próximos dias em Canaã dos Carajás">
-                <li><span class="d">Qui · 24</span><span class="c">Sol com muitas nuvens</span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
-                <li><span class="d">Sex · 25</span><span class="c">Sol com muitas nuvens</span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
-                <li><span class="d">Sáb · 26</span><span class="c">Pancadas de chuva à noite</span><span class="mm"><span class="mn">24°</span> / <span class="mx">35°</span></span></li>
-                <li><span class="d">Dom · 27</span><span class="c">Pancadas de chuva à noite</span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
+              <ul class="tempo-days" aria-label="Próximos dias em Armação dos Búzios">
+                <li><span class="d">Qui · 31</span><span class="c">Céu limpo</span><span class="mm"><span class="mn">26°</span> / <span class="mx">32°</span></span></li>
+                <li><span class="d">Sex · 01</span><span class="c">Sol com poucas nuvens</span><span class="mm"><span class="mn">25°</span> / <span class="mx">30°</span></span></li>
+                <li><span class="d">Sáb · 02</span><span class="c">Chuvisco leve</span><span class="mm"><span class="mn">24°</span> / <span class="mx">29°</span></span></li>
+                <li><span class="d">Dom · 03</span><span class="c">Nublado</span><span class="mm"><span class="mn">24°</span> / <span class="mx">29°</span></span></li>
               </ul>
-              <span class="tempo-fonte">Fonte: <b>Climatempo</b></span>
+              <span class="tempo-fonte">Fonte: <b>Open-Meteo</b></span>
             </div>
-            <p class="tempo-cred">Previsão da <button type="button" data-open-tempo>Climatempo</button> para Canaã dos Carajás (PA), consultada em 23/12/2026 — alertas oficiais: INMET</p>
+            <p class="tempo-cred">Previsão do <button type="button" data-open-tempo>Open-Meteo</button> para Armação dos Búzios (RJ), consultada em 30/12/2026, às 17h50 — alertas oficiais: INMET</p>
             <button type="button" class="tempo-open" data-open-tempo>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
-              Previsão completa da Climatempo
+              Previsão completa do Open-Meteo
             </button>
           </div>
 
@@ -14149,57 +14159,57 @@ body{background:#FFF0F5}
       </div>
     </div>
 
-    <!-- PAINEL DO TEMPO — Climatempo para Canaã dos Carajás (PA).
-         A Climatempo não oferece um quadro incorporável direto para
-         esta página (o selo oficial dela é gerado caso a caso em
-         climatempo.com.br/tempo-no-seu-site), por isso o painel traz
-         os dados reais da página pública da cidade, consultados em
-         23/12/2026, com a fonte creditada e o link oficial abaixo —
-         tudo dentro do portal, no padrão de retenção da casa. -->
+    <!-- PAINEL DO TEMPO — Open-Meteo para Armação dos Búzios (RJ),
+         coordenadas -22.75357, -41.88048. Mesmo padrão do painel da
+         home: os dados reais da página pública da fonte, consultados
+         em 30/12/2026, às 17h50, com a fonte creditada e o link oficial
+         abaixo — tudo dentro do portal, no padrão de retenção da casa.
+         Painel próprio do braço, restaurado após o clone integral da
+         home — o clone trouxera o painel de Canaã dos Carajás. -->
     <div class="tempo-modal" id="tempoModal" hidden role="dialog" aria-modal="true" aria-labelledby="tempoTitle">
       <div class="tempo-backdrop" id="tempoBackdrop"></div>
       <div class="tempo-panel" id="tempoPanel">
         <div class="tempo-panel-head">
           <div>
             <h2 id="tempoTitle">Previsão do <em>tempo</em></h2>
-            <p class="sub">Canaã dos Carajás (PA) — hoje, quarta-feira, 23 de dezembro de 2026, e os próximos dias, com os dados da Climatempo.</p>
+            <p class="sub">Armação dos Búzios (RJ) — hoje, quarta-feira, 30 de dezembro de 2026, e os próximos dias, com os dados do Open-Meteo.</p>
           </div>
           <button type="button" class="tempo-close" id="tempoClose" aria-label="Fechar previsão do tempo">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
             Fechar
           </button>
         </div>
-        <span class="tempo-fonte-painel">Fonte: <b>Climatempo</b></span>
+        <span class="tempo-fonte-painel">Fonte: <b>Open-Meteo</b></span>
         <div class="ct-hoje">
           <div class="tempo-main">
             <span class="tempo-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="7" r="2.6" class="fillp"/><path d="M7.5 1.8v1.4M1.8 7h1.4M3.6 3.2l1 1M11.4 3.2l-1 1"/><path class="cloudp" d="M10 20.5h7.2a3.6 3.6 0 0 0 .7-7.1A5.4 5.4 0 0 0 7.4 15 3.2 3.2 0 0 0 10 20.5z"/></svg></span>
             <div>
-              <div class="tempo-temp">28<sup>°C</sup></div>
-              <div class="tempo-cond">Agora · Sol com muitas nuvens · sensação de 29°C</div>
+              <div class="tempo-temp">27<sup>°C</sup></div>
+              <div class="tempo-cond">Agora · Céu limpo · sensação de 28°C</div>
             </div>
           </div>
-          <p class="ct-desc">Hoje será parecido com ontem. Sol com muitas nuvens durante o dia e períodos de céu nublado. Noite com muitas nuvens.</p>
+          <p class="ct-desc">Céu limpo o dia todo, sem nuvens e sem chuva. Fim de tarde e noite de tempo aberto. O vento de nordeste sopra forte, com rajadas ao longo do dia — e o INMET mantém alerta de onda de calor para a região.</p>
           <div class="ct-grid">
-            <div class="cell"><span class="k">Máxima hoje</span><span class="v max">33°C</span></div>
-            <div class="cell"><span class="k">Mínima hoje</span><span class="v min">23°C</span></div>
-            <div class="cell"><span class="k">Sensação térmica</span><span class="v">29° a 40°</span></div>
+            <div class="cell"><span class="k">Máxima hoje</span><span class="v max">32°C</span></div>
+            <div class="cell"><span class="k">Mínima hoje</span><span class="v min">25°C</span></div>
+            <div class="cell"><span class="k">Sensação térmica</span><span class="v">27° a 35°</span></div>
             <div class="cell"><span class="k">Chuva</span><span class="v">0,0 mm · sem chuva</span></div>
-            <div class="cell"><span class="k">Umidade do ar</span><span class="v">51% a 94%</span></div>
-            <div class="cell"><span class="k">Vento</span><span class="v">NE · 6 km/h</span></div>
-            <div class="cell"><span class="k">Rajada</span><span class="v">NE · 28 km/h</span></div>
-            <div class="cell"><span class="k">Sol</span><span class="v">06:02 às 18:33</span></div>
+            <div class="cell"><span class="k">Umidade do ar</span><span class="v">56% a 89%</span></div>
+            <div class="cell"><span class="k">Vento</span><span class="v">ENE · 34 km/h</span></div>
+            <div class="cell"><span class="k">Rajada</span><span class="v">ENE · 63 km/h</span></div>
+            <div class="cell"><span class="k">Sol</span><span class="v">05:04 às 18:35</span></div>
             <div class="cell"><span class="k">Arco-íris</span><span class="v">Sem probabilidade</span></div>
           </div>
         </div>
         <h3 class="ct-titulo">Próximos dias</h3>
         <ul class="ct-days">
-          <li><span class="d"><b>Quinta</b><span>24 de dezembro</span></span><span class="c">Sol com muitas nuvens durante o dia e períodos de céu nublado. Noite com muitas nuvens.<small>Chuva: 0,2 mm · 40% de chance</small></span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
-          <li><span class="d"><b>Sexta</b><span>25 de dezembro</span></span><span class="c">Sol com muitas nuvens durante o dia e períodos de céu nublado. Noite com muitas nuvens.<small>Chuva: 0,0 mm</small></span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
-          <li><span class="d"><b>Sábado</b><span>26 de dezembro</span></span><span class="c">Sol com aumento de nuvens ao longo do dia. À noite ocorrem pancadas de chuva.<small>Chuva: 1,4 mm · 76% de chance</small></span><span class="mm"><span class="mn">24°</span> / <span class="mx">35°</span></span></li>
-          <li><span class="d"><b>Domingo</b><span>27 de dezembro</span></span><span class="c">Sol e muitas nuvens à tarde. À noite ocorrem pancadas de chuva.<small>Chuva: 2,1 mm · 74% de chance</small></span><span class="mm"><span class="mn">23°</span> / <span class="mx">34°</span></span></li>
-          <li><span class="d"><b>Segunda</b><span>28 de dezembro</span></span><span class="c">Sol com muitas nuvens e períodos de céu nublado. Noite com pancadas de chuva.<small>Chuva: 4,9 mm · 76% de chance</small></span><span class="mm"><span class="mn">22°</span> / <span class="mx">33°</span></span></li>
+          <li><span class="d"><b>Quinta</b><span>31 de dezembro</span></span><span class="c">Céu limpo o dia todo. Noite de tempo aberto, sem nuvens.<small>Chuva: 0,0 mm · sem chuva</small></span><span class="mm"><span class="mn">26°</span> / <span class="mx">32°</span></span></li>
+          <li><span class="d"><b>Sexta</b><span>1 de janeiro</span></span><span class="c">Sol com poucas nuvens durante o dia. Noite de tempo aberto.<small>Chuva: 0,0 mm · sem chuva</small></span><span class="mm"><span class="mn">25°</span> / <span class="mx">30°</span></span></li>
+          <li><span class="d"><b>Sábado</b><span>2 de janeiro</span></span><span class="c">Nuvens ao longo do dia, com chuvisco leve em parte do dia.<small>Chuva: 0,2 mm · 34% de chance</small></span><span class="mm"><span class="mn">24°</span> / <span class="mx">29°</span></span></li>
+          <li><span class="d"><b>Domingo</b><span>3 de janeiro</span></span><span class="c">Nublado durante o dia e à noite.<small>Chuva: 0,0 mm · 17% de chance</small></span><span class="mm"><span class="mn">24°</span> / <span class="mx">29°</span></span></li>
+          <li><span class="d"><b>Segunda</b><span>4 de janeiro</span></span><span class="c">Nublado durante o dia e à noite.<small>Chuva: 0,0 mm · 12% de chance</small></span><span class="mm"><span class="mn">25°</span> / <span class="mx">30°</span></span></li>
         </ul>
-        <p class="cred">Fonte: <a href="https://www.climatempo.com.br/previsao-do-tempo/cidade/6439/canaadoscarajas-pa" target="_blank" rel="noopener">Climatempo — Canaã dos Carajás (PA)</a> · Dados consultados em 23 de dezembro de 2026, às 11h57 (horário de Belém), na página pública da Climatempo. A previsão muda ao longo do dia: confira a página da fonte para a atualização mais recente.</p>
+        <p class="cred">Fonte: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo — Armação dos Búzios (RJ)</a> · Dados consultados em 30 de dezembro de 2026, às 17h50 (horário de Belém), para as coordenadas -22.75357, -41.88048. A previsão muda ao longo do dia: confira a página da fonte para a atualização mais recente.</p>
       </div>
     </div>
 
@@ -15069,17 +15079,17 @@ body{background:#FFF0F5}
 
     
 
-    <!-- PLAYER FIXO — RÁDIO GARRA NEWS -->
-    <div class="radio-bar" role="region" aria-label="Player da Rádio Garra News">
+    <!-- PLAYER FIXO — RC FM 88.7 -->
+    <div class="radio-bar" role="region" aria-label="Player da RC FM 88.7">
       <div class="wrap radio-in">
-        <span class="radio-badge" id="radioBadge" role="button" tabindex="0" aria-label="Ouvir a Rádio Garra News ao vivo" title="Ouvir a Rádio Garra News ao vivo"><span class="dot" aria-hidden="true"></span>LIVE</span>
+        <span class="radio-badge" id="radioBadge" role="button" tabindex="0" aria-label="Ouvir a RC FM 88.7 ao vivo" title="Ouvir a RC FM 88.7 ao vivo"><span class="dot" aria-hidden="true"></span>LIVE</span>
         <div class="radio-controls">
           <span class="radio-status" id="radioStatus">Toque no play para ouvir</span>
           <!-- VOLUME INICIAL = 10% (regra do usuário, 22/12/2026): o player
                nunca entra a 100%, para não assustar quem abre o portal
                distraído. O controle nasce em 0.1; quem quiser mais, sobe. -->
           <input type="range" class="radio-vol" id="radioVol" min="0" max="1" step="0.05" value="0.1" aria-label="Volume da rádio" />
-          <button type="button" class="radio-btn" id="radioBtn" aria-label="Ouvir a Rádio Garra News ao vivo" aria-pressed="false" data-track="radio-garra-news-play">
+          <button type="button" class="radio-btn" id="radioBtn" aria-label="Ouvir a RC FM 88.7 ao vivo" aria-pressed="false" data-track="radio-garra-news-play">
             <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
           </button>
@@ -15482,7 +15492,7 @@ body{background:#FFF0F5}
         });
       })();
 
-      // Player da Rádio Garra News: tenta tocar sozinho ao abrir a página;
+      // Player da RC FM 88.7: tenta tocar sozinho ao abrir a página;
       // se o navegador bloquear o som automático, começa no primeiro
       // toque/clique do visitante em qualquer lugar da página.
       //
@@ -15620,7 +15630,7 @@ body{background:#FFF0F5}
         function setState(playing, txt){
           btn.classList.toggle('playing', playing);
           btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-          btn.setAttribute('aria-label', playing ? 'Pausar a Rádio Garra News' : 'Ouvir a Rádio Garra News ao vivo');
+          btn.setAttribute('aria-label', playing ? 'Pausar a RC FM 88.7' : 'Ouvir a RC FM 88.7 ao vivo');
           if (status && txt) status.textContent = txt;
         }
         function disarmGesture(){
@@ -16828,8 +16838,8 @@ body{background:#FFF0F5}
     </script>
     <script>
       // Painel do tempo: o botão TEMPO (menu), o crédito da fonte e o
-      // botão da lateral abrem o painel interno com a previsão da
-      // Climatempo para Canaã dos Carajás (PA) — hoje e os próximos
+      // botão da lateral abrem o painel interno com a previsão do
+      // Open-Meteo para Armação dos Búzios (RJ) — hoje e os próximos
       // dias, com a fonte creditada dentro do próprio painel
       // (retenção: nada sai do portal para ver a previsão).
       (function(){
