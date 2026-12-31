@@ -395,8 +395,8 @@
          23/12/2026 às 14:23): o bloco #totalizador saiu da lateral e
          subiu para esta faixa, ao lado dos botões dos dias e na mesma
          área do bloco da Climatempo. Número, animação e contagem são
-         os mesmos (base 972.779 + CounterAPI, ver o script do
-         contador); aqui ele ganha só o encaixe compacto da faixa —
+         os mesmos (contador PRÓPRIO do braço RJ, do zero, via CounterAPI —
+         ver o script do contador); aqui ele ganha só o encaixe compacto da faixa —
          mesmo fundo/borda dos vizinhos da faixa, mantendo a borda
          superior vermelha e a tipografia do contador original. */
       .dia-topo .totalizador{
@@ -2716,10 +2716,10 @@ body{background:#FFF0F5}
              bloco compacto, com o rótulo VISITANTES acima do número
              (acréscimo autorizado pelo dono em 23/12/2026). Número,
              animação e contagem intactos
-             (base 972.779 + CounterAPI — ver o script do contador). -->
-        <div class="totalizador" id="totalizador" aria-label="Audiência acumulada dos veículos de Giovani: 972.779 visualizações — Notícias Maracás + Observatório Online">
+             (contador próprio do braço RJ, do zero — ver o script do contador). -->
+        <div class="totalizador" id="totalizador" aria-label="Visitantes do braço RJ (Gazeta RJ) — contador próprio do braço, a partir do zero">
           <div class="tot-lbl">Visitantes</div>
-          <div class="tot-num" id="totNum" data-count-start="0" data-count-to="972779">972.779</div>
+          <div class="tot-num" id="totNum" data-count-start="0" data-count-to="0">0</div>
         </div>
         <!-- CONTADOR DE PUBLICAÇÕES DO DIA — ao lado do contador de
              Visitantes (ordem de Giovani em 25/12/2026, com emenda do
@@ -15362,9 +15362,9 @@ body{background:#FFF0F5}
       })();
 
       // Contador REAL de visitas (autorizado pelo dono em 23/12/2026):
-      // o totalizador mostra a base histórica autorizada de 972.779
-      // (trajetória Notícias Maracás + Observatório Online) SOMADA às
-      // visitas reais contadas a partir de agora. O incremento é de
+      // CONTADOR PRÓPRIO DO BRAÇO RJ (ordem do dono em 31/12/2026):
+      // o totalizador mostra SÓ as visitas reais deste braço, a
+      // partir do ZERO — sem a base histórica da matriz. O incremento é de
       // NO MÁXIMO 1 por sessão do visitante (sessionStorage, chave
       // "obsContou"): navegar dentro do portal na mesma sessão NÃO
       // infla o número.
@@ -15375,16 +15375,16 @@ body{background:#FFF0F5}
       // aberta, ele é RELIDO a cada 60 segundos. Se uma chamada
       // falhar no meio da visita, o número exibido MANTÉM o último
       // valor bom conhecido — nunca regride para a base pura no
-      // meio da visita; a base pura (972.779) só aparece como
+      // meio da visita; a base pura (0) só aparece como
       // fallback do PRIMEIRO carregamento sem resposta do serviço.
       // Serviço: CounterAPI v2, workspace
       // "observatorio-oficials-team-6624", contador
-      // "first-counter-6624". O contador é PÚBLICO: as chamadas são
+      // "rj-counter-6624". O contador é PÚBLICO: as chamadas são
       // GET simples, SEM nenhuma chave ou token no código.
       // Incremento:
-      // https://api.counterapi.dev/v2/observatorio-oficials-team-6624/first-counter-6624/up
+      // https://api.counterapi.dev/v2/observatorio-oficials-team-6624/rj-counter-6624/up
       // Leitura:
-      // https://api.counterapi.dev/v2/observatorio-oficials-team-6624/first-counter-6624
+      // https://api.counterapi.dev/v2/observatorio-oficials-team-6624/rj-counter-6624
       // NOTA (verificada em 23/12/2026): a resposta do /up traz o
       // up_count de ANTES do incremento (respondeu 0 e a leitura
       // seguinte mostrou 1) — por isso o total exibido na primeira
@@ -15396,12 +15396,12 @@ body{background:#FFF0F5}
       // sair/reentrar na tela. As atualizações seguintes (tempo
       // real) só trocam o número, sem nova animação. Com "reduzir
       // movimento" ligado, mostra o total direto, sem animação.
-      // Sem JavaScript, o HTML já traz 972.779.
+      // Sem JavaScript, o HTML já traz 0.
       (function(){
         var bloco = document.getElementById('totalizador');
         var num = document.getElementById('totNum');
         if (!bloco || !num) return;
-        var BASE = parseInt(num.getAttribute('data-count-to'), 10) || 972779;
+        var BASE = parseInt(num.getAttribute('data-count-to'), 10) || 0;
         var START = parseInt(num.getAttribute('data-count-start'), 10) || 0;
         var DUR = 2000;
         var raf = null;
@@ -15419,8 +15419,8 @@ body{background:#FFF0F5}
         var jaContou = sessGet(FLAG) === '1';
 
         // --- contador real no CounterAPI (público, sem token) ---
-        var UP_URL = 'https://api.counterapi.dev/v2/observatorio-oficials-team-6624/first-counter-6624/up';
-        var GET_URL = 'https://api.counterapi.dev/v2/observatorio-oficials-team-6624/first-counter-6624';
+        var UP_URL = 'https://api.counterapi.dev/v2/observatorio-oficials-team-6624/rj-counter-6624/up';
+        var GET_URL = 'https://api.counterapi.dev/v2/observatorio-oficials-team-6624/rj-counter-6624';
         function extrairUp(d){
           if (!d) return null;
           var dd = d.data || d;
