@@ -4270,8 +4270,7 @@ body{background:#FFF0F5}
       <section class="hero-grid" aria-label="Manchete principal">
         <a class="hero" id="destaque" href="#noticias-do-dia" data-track="noticia-do-dia-arraial-do-cabo:-passeios-de-barco-estao-suspensos-nesta-quinta-(31)-com-bandeira-vermelha-da-marinha" data-pagina="rj/noticias/arraial-do-cabo-passeios-nauticos-suspensos-bandeira-vermelha-2026-12-31.html" style="position:relative">
           <img class="ph" src="assets/rj-2026-12-31-arraial-passeios.jpg?v=20261231" alt="Cais da Praia dos Anjos, em Arraial do Cabo, com as embarcações de passeio atracadas — saídas suspensas pela Marinha" />
-          <canvas class="neve-card" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
-          <span class="hero-txt">
+                    <span class="hero-txt">
             <span class="tag">ARRAIAL DO CABO</span>
             <h1>Arraial do Cabo: passeios de barco estão suspensos nesta quinta (31) com bandeira vermelha da Marinha</h1>
             <p>Marinha proibiu as saídas de passeio na Marina nesta quarta (30) e nesta quinta (31) por causa dos ventos fortes. As embarcações só voltam a sair a partir de sexta (1º).</p>
@@ -8027,55 +8026,49 @@ body{background:#FFF0F5}
     </script>
   
 
-<!-- NEVE NO CARD DE NATAL E NO DESTAQUE — efeito pedido pelo Giovani em 24/12/2026 -->
-<script>
-(function(){
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.neve-card').forEach(function(cv){
-    var ctx = cv.getContext('2d'), W, H, flocos = [];
-    function tam(){ var r = cv.parentElement.getBoundingClientRect(); W = cv.width = Math.max(50, r.width); H = cv.height = Math.max(50, r.height); }
-    tam(); window.addEventListener('resize', tam);
-    for (var i = 0; i < 76; i++) flocos.push({x: Math.random()*600, y: Math.random()*400, r: 1.2 + Math.random()*2.85, v: 0.4 + Math.random()*0.9, f: Math.random()*6.28, vf: 0.01 + Math.random()*0.02});
-    (function loop(){
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.beginPath();
-      for (var i = 0; i < flocos.length; i++){
-        var f = flocos[i];
-        f.y += f.v; f.f += f.vf; f.x += Math.sin(f.f) * 0.5;
-        if (f.y > H + 3){ f.y = -3; f.x = Math.random()*W; }
-        ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.2832);
-      }
-      ctx.fill();
-      requestAnimationFrame(loop);
-    })();
-  });
-})();
-</script>
 
-<!-- NEVE DE NATAL NO PORTAL TODO — aprovada pelo Giovani em 24/12/2026 -->
-<canvas id="neve-natal" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998"></canvas>
+
+<!-- FOGOS DA VIRADA 2027 — show de fogos na tela inteira no lugar da neve de Natal (ordem de Giovani, 31/12/2026 19:18, disparo 23:50) -->
+<canvas id="fogos-virada" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998"></canvas>
 <script>
 (function(){
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var cv = document.getElementById('neve-natal'), ctx = cv.getContext('2d');
-  var W, H, flocos = [];
+  var cv = document.getElementById('fogos-virada'); if(!cv) return;
+  var ctx = cv.getContext('2d'); if(!ctx) return;
+  var W, H;
   function tam(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
   tam(); window.addEventListener('resize', tam);
-  var N = Math.min(230, Math.floor(window.innerWidth / 6));
-  for (var i = 0; i < N; i++) flocos.push({x: Math.random()*2000, y: Math.random()*2000, r: 1.5 + Math.random()*3.9, v: 0.5 + Math.random()*1.1, f: Math.random()*Math.PI*2, vf: 0.008 + Math.random()*0.02});
-  (function loop(){
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.beginPath();
-    for (var i = 0; i < flocos.length; i++){
-      var f = flocos[i];
-      f.y += f.v; f.f += f.vf; f.x += Math.sin(f.f) * 0.6;
-      if (f.y > H + 4){ f.y = -4; f.x = Math.random()*W; }
-      if (f.x > W + 4) f.x = -4; if (f.x < -4) f.x = W + 4;
-      ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+  var cores = ['#FFD700','#FFEC8B','#E02028','#FFFFFF','#FF8C42','#4FC3F7','#BA68C8','#81C784'];
+  var foguetes = [], particulas = [];
+  function lancar(){
+    foguetes.push({x: Math.random()*W, y: H, vy: -(9 + Math.random()*4), vx: (Math.random()-0.5)*1.6, alvo: H*(0.18 + Math.random()*0.35), cor: cores[Math.floor(Math.random()*cores.length)]});
+  }
+  function explodir(x, y, cor){
+    var n = 42 + Math.floor(Math.random()*30);
+    for (var i=0;i<n;i++){
+      var a = Math.random()*Math.PI*2, v = 1 + Math.random()*4.2;
+      particulas.push({x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, vida:1, decaimento:0.008+Math.random()*0.012, cor: (Math.random()<0.5?cor:cores[Math.floor(Math.random()*cores.length)]), r: 1.2+Math.random()*1.8});
     }
-    ctx.fill();
+  }
+  var quadro = 0;
+  (function loop(){
+    quadro++;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation = 'lighter';
+    if (quadro % 28 === 0 || foguetes.length===0) lancar();
+    for (var i=foguetes.length-1;i>=0;i--){
+      var f=foguetes[i]; f.x+=f.vx; f.y+=f.vy; f.vy+=0.06;
+      ctx.beginPath(); ctx.arc(f.x,f.y,2.2,0,6.2832); ctx.fillStyle=f.cor; ctx.fill();
+      if (f.y<=f.alvo || f.vy>=0){ explodir(f.x,f.y,f.cor); foguetes.splice(i,1); }
+    }
+    for (var j=particulas.length-1;j>=0;j--){
+      var p=particulas[j]; p.x+=p.vx; p.y+=p.vy; p.vy+=0.035; p.vx*=0.99; p.vy*=0.99; p.vida-=p.decaimento;
+      if (p.vida<=0){ particulas.splice(j,1); continue; }
+      ctx.globalAlpha = Math.max(0,p.vida);
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fillStyle=p.cor; ctx.fill();
+    }
+    ctx.globalAlpha=1;
     requestAnimationFrame(loop);
   })();
 })();
@@ -9305,7 +9298,7 @@ body{background:#FFF0F5}
 </style>
 <div id="agenteFlutuante" aria-label="Agente virtual">
   <button id="agenteFlutuanteFechar" type="button" aria-label="Fechar">&times;</button>
-  <video id="agenteFlutuanteVideo" src="assets/agente-flutuante-reveillon-alfa.webm" muted playsinline preload="auto"></video>
+  <video id="agenteFlutuanteVideo" src="assets/mudinha-ano-novo-2027.mp4" muted playsinline preload="auto"></video>
 </div>
 <script>
 (function () {
